@@ -1,0 +1,41 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"destination": "detailPrinter",
+	"width": 595,
+	"height": 842,
+	"markerHeader": 0,
+	"markerBody": 842,
+	"events": [
+		"onPrintingDetail"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"body": {
+					"type": "input",
+					"dataSource": "Form.body",
+					"dataSourceTypeHint": "text",
+					"left": 40,
+					"top": 40,
+					"width": 515,
+					"height": 762,
+					"fontSize": 9,
+					"fontFamily": "Menlo",
+					"stroke": "#000000",
+					"fill": "transparent",
+					"enterable": false,
+					"multiline": "yes",
+					"borderStyle": "none",
+					"hideFocusRing": true
+				}
+			}
+		}
+	]
+}

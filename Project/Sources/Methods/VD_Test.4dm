@@ -193,11 +193,11 @@ VD_Check($checks; "text filter matches crop names case-insensitively"; ($filtere
 $pdfPath:="/PACKAGE/test-results/certificate-"+$basilLot.lotCode+".pdf"
 $pdfResult:=$reports.certificatePDF($basilLot.ID; $pdfPath)
 $pdfText:=File($pdfPath).getText()
-VD_Check($checks; "certificate PDF file exists and is non-empty"; ($pdfResult.success) & File($pdfPath).exists & (File($pdfPath).size>0) & (Position("%PDF-1.4"; $pdfText)=1); "bytes="+String($pdfResult.bytes)+" pages="+String($pdfResult.pages))
+VD_Check($checks; "certificate PDF file exists and is non-empty"; ($pdfResult.success) & File($pdfPath).exists & (File($pdfPath).size>0) & (Position("%PDF-"; $pdfText)=1); "bytes="+String($pdfResult.bytes)+" pages="+String($pdfResult.pages))
 $pdfPath:="/PACKAGE/test-results/production-report.pdf"
 $pdfResult:=$reports.productionPDF($pdfPath)
 $pdfText:=File($pdfPath).getText()
-VD_Check($checks; "production report PDF file exists and is non-empty"; ($pdfResult.success) & File($pdfPath).exists & (File($pdfPath).size>0) & (Position("%PDF-1.4"; $pdfText)=1); "bytes="+String($pdfResult.bytes)+" pages="+String($pdfResult.pages))
+VD_Check($checks; "production report PDF file exists and is non-empty"; ($pdfResult.success) & File($pdfPath).exists & (File($pdfPath).size>0) & (Position("%PDF-"; $pdfText)=1); "bytes="+String($pdfResult.bytes)+" pages="+String($pdfResult.pages))
 
 // External services: real requests, reported honestly; not part of core integrity.
 $results:=New object

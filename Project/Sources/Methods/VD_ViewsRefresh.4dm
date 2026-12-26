@@ -36,7 +36,11 @@ For ($i; 1; 8)
 		If ($max>0)
 			$height:=Round(($grams/$max)*260; 0)
 		End if
-		Form["val"+String($i)]:=String($grams; "###,##0")+" g"
+		// Selective labelling: only the largest week carries a value; the table has them all.
+		Form["val"+String($i)]:=""
+		If (($max>0) & ($grams=$max))
+			Form["val"+String($i)]:=String($grams; "###,##0")+" g (largest)"
+		End if
 		Form["wk"+String($i)]:="w/c "+$forecast.weeks[$i-1].week
 	End if
 	OBJECT SET COORDINATES(*; "bar"+String($i); $left; 420-$height; $left+84; 420)

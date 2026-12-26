@@ -99,10 +99,10 @@ VD_Check($checks; "certificate shows the latest lot of the batch"; ($r.success) 
 // PDF actions write files from persisted records
 $r:=$dash.pdf($state; "certificate")
 $pdfText:=File($r.path).getText()
-VD_Check($checks; "certificate PDF action writes a PDF file"; ($r.success) & File($r.path).exists & (Position("%PDF-1.4"; $pdfText)=1); $state.detailText)
+VD_Check($checks; "certificate PDF action writes a PDF file"; ($r.success) & File($r.path).exists & (Position("%PDF-"; $pdfText)=1); $state.detailText)
 $r:=$dash.pdf($state; "report")
 $pdfText:=File($r.path).getText()
-VD_Check($checks; "production report PDF action writes a PDF file"; ($r.success) & File($r.path).exists & (Position("%PDF-1.4"; $pdfText)=1); $state.detailText)
+VD_Check($checks; "production report PDF action writes a PDF file"; ($r.success) & File($r.path).exists & (Position("%PDF-"; $pdfText)=1); $state.detailText)
 
 // external weather (network)
 $r:=$dash.weather($state)

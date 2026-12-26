@@ -1,105 +1,78 @@
-// PDF documents built from persisted records:
+// PDF documents built from persisted records, printed through the 4D print
+// engine (VD_PrintPDF -> CertificatePrint printer form, destination: print to file):
 //   - traceability certificate for one harvest lot
-//   - production report across batches, lots, forecast, nutrients, QC and subscriptions
-// Each document is rendered by VerdantPDF and written to the given POSIX path.
+//   - production report across batches, lots, forecast, quality, inputs and subscriptions
+// Each function returns {success, path, bytes, pages, message}.
 
 Function certificatePDF($harvestID : Integer; $path : Text) : Object
-	var $result : Object:={success: False; message: ""}
 	var $built : Object:=cs.VerdantCertificate.new().build($harvestID)
-	var $pdf : cs.VerdantPDF
+	var $lines : Collection:=New collection
 	var $line : Text
-	var $saved : Object
+	var $result : Object
 
 	If (Not($built.success))
-		$result.message:=$built.message
-		return $result
+		return {success: False; path: $path; bytes: 0; pages: 0; message: $built.message}
 	End if
 
-	$pdf:=cs.VerdantPDF.new("Traceability certificate")
-	$pdf.line("Verdant - Traceability certificate"; 18; True)
-	$pdf.gap(6)
+	$lines.push("Verdant - traceability certificate")
+	$lines.push("")
 	For each ($line; Split string($built.text; Char(10); sk ignore empty strings))
-		If ($line=Uppercase($line))
-			$pdf.gap(4)
-			$pdf.line($line; 11; True)
-		Else
-			$pdf.line($line; 10; False)
-		End if
+		$lines.push($line)
 	End for each
-	$pdf.gap(14)
-	$pdf.line("Generated from persisted Verdant records. Demonstration data."; 8; False)
+	$lines.push("")
+	$lines.push("Generated from persisted Verdant records. Demonstration data.")
 
-	$saved:=$pdf.save($path)
-	$result.success:=$saved.success
-	$result.bytes:=$saved.bytes
-	$result.pages:=$saved.pages
-	$result.path:=$path
-	If (Not($saved.success))
-		$result.message:=$saved.message
-	End if
+	$result:=VD_PrintPDF($path; $lines; 66)
 	return $result
 
 Function productionPDF($path : Text) : Object
-	var $result : Object:={success: False; message: ""}
-	var $pdf : cs.VerdantPDF:=cs.VerdantPDF.new("Verdant production report")
-	var $saved : Object
+	var $lines : Collection:=New collection
 	var $batch : cs.PlantingBatchesEntity
 	var $harvest : cs.HarvestsEntity
 	var $row : Object
 	var $forecast : cs.VerdantForecast:=cs.VerdantForecast.new()
 	var $service : cs.VerdantHarvestService:=cs.VerdantHarvestService.new()
 	var $quality : cs.VerdantQualityService:=cs.VerdantQualityService.new()
-	var $nutrients : Collection
-	var $subs : cs.SubscriptionsSelection
+	var $stock : Object
 	var $sub : cs.SubscriptionsEntity
-	var $remaining : Real
+	var $flag : Text
 
-	$pdf.line("Verdant - Production report"; 18; True)
-	$pdf.line("Open batches, harvest lots, forecast, inputs and quality status"; 10; False)
-	$pdf.gap(10)
+	$lines.push("Verdant - production report")
+	$lines.push("Open batches, harvest lots, forecast, inputs and quality status")
+	$lines.push("")
 
-	$pdf.line("OPEN BATCHES"; 11; True)
+	$lines.push("OPEN BATCHES")
 	For each ($row; $forecast.harvestRows())
-		$pdf.line($row.batchCode+"  "+$row.variety+"  "+$row.room+"  "+$row.state+"  "+String($row.trays)+" trays  expected "+VD_IsoDate($row.expectedHarvest)+"  "+String($row.expectedGrams; "###,##0")+" g"; 9; False)
+		$lines.push("  "+$row.batchCode+"  "+$row.variety+"  "+$row.room+"  "+$row.state+"  "+String($row.trays)+" trays  expected "+VD_IsoDate($row.expectedHarvest)+"  "+String($row.expectedGrams; "###,##0")+" g")
 	End for each
-	$pdf.gap(8)
+	$lines.push("")
 
-	$pdf.line("HARVEST LOTS"; 11; True)
+	$lines.push("HARVEST LOTS")
 	For each ($harvest; ds.Harvests.all().orderBy("ID asc"))
-		$remaining:=$service.availableGrams($harvest.ID)
-		$pdf.line($harvest.lotCode+"  batch "+$harvest.batch.batchCode+"  A "+String($harvest.gradeAG; "###,##0")+" g  B "+String($harvest.gradeBG; "###,##0")+" g  reject "+String($harvest.rejectG; "###,##0")+" g  remaining "+String($remaining; "###,##0")+" g"; 9; False)
+		$lines.push("  "+$harvest.lotCode+"  batch "+$harvest.batch.batchCode+"  A "+String($harvest.gradeAG; "###,##0")+" g  B "+String($harvest.gradeBG; "###,##0")+" g  reject "+String($harvest.rejectG; "###,##0")+" g  remaining "+String($service.availableGrams($harvest.ID); "###,##0")+" g")
 	End for each
-	$pdf.gap(8)
+	$lines.push("")
 
-	$pdf.line("QUALITY CONTROL BY BATCH"; 11; True)
+	$lines.push("QUALITY CONTROL BY BATCH")
 	For each ($batch; ds.PlantingBatches.all().orderBy("batchCode asc"))
 		$row:=$quality.summary($batch.ID)
-		$pdf.line($batch.batchCode+"  checks "+String($row.total)+"  passed "+String($row.passed)+"  failed "+String($row.failed)+"  status "+$row.status; 9; False)
+		$lines.push("  "+$batch.batchCode+"  checks "+String($row.total)+"  passed "+String($row.passed)+"  failed "+String($row.failed)+"  status "+$row.status)
 	End for each
-	$pdf.gap(8)
+	$lines.push("")
 
-	$pdf.line("NUTRIENT STOCK"; 11; True)
-	For each ($row; cs.VerdantNutrientService.new().stockRows())
-		var $flag : Text:="ok"
-		If ($row.lowStock)
+	$lines.push("NUTRIENT STOCK")
+	For each ($stock; cs.VerdantNutrientService.new().stockRows())
+		$flag:="ok"
+		If ($stock.lowStock)
 			$flag:="LOW"
 		End if
-		$pdf.line($row.itemCode+"  "+$row.itemName+"  "+String($row.stockQty)+" "+$row.unit+"  reorder at "+String($row.reorderLevel)+"  "+$flag; 9; False)
+		$lines.push("  "+$stock.itemCode+"  "+$stock.itemName+"  "+String($stock.stockQty)+" "+$stock.unit+"  reorder at "+String($stock.reorderLevel)+"  "+$flag)
 	End for each
-	$pdf.gap(8)
+	$lines.push("")
 
-	$pdf.line("SUBSCRIPTIONS"; 11; True)
-	$subs:=ds.Subscriptions.query("status = :1"; "active")
-	For each ($sub; $subs)
-		$pdf.line($sub.subCode+"  "+$sub.customer+"  "+$sub.variety.commonName+"  "+String($sub.weeklyGrams; "###,##0")+" g per week"; 9; False)
+	$lines.push("SUBSCRIPTIONS (active)")
+	For each ($sub; ds.Subscriptions.query("status = :1"; "active"))
+		$lines.push("  "+$sub.subCode+"  "+$sub.customer+"  "+$sub.variety.commonName+"  "+String($sub.weeklyGrams; "###,##0")+" g per week")
 	End for each
 
-	$saved:=$pdf.save($path)
-	$result.success:=$saved.success
-	$result.bytes:=$saved.bytes
-	$result.pages:=$saved.pages
-	$result.path:=$path
-	If (Not($saved.success))
-		$result.message:=$saved.message
-	End if
-	return $result
+	return VD_PrintPDF($path; $lines; 66)
