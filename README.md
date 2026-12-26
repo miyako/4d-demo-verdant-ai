@@ -25,7 +25,8 @@ Assignment spec: [INSTRUCTIONS.md](INSTRUCTIONS.md). Work log: [WORKLOG.md](WORK
 | Subscriptions with weekly booking against harvest | Implemented, acceptance-tested |
 | Guided tutorial (six steps, shown once) | Implemented as a form; not driven in a window |
 | Hero transitions | **Not implemented** |
-| Astro featured site | Built locally and on GitHub Pages; hero checked in browser; artwork is hand-drawn SVG |
+| Operations views: growing rooms, lifecycle timeline, harvest forecast, production ledger, allocations, nutrients and quality checks, subscriptions | Implemented; headless check 16/16; captured from the running app (state set in code, not clicked) |
+| Astro featured site | Built; shows captures of the running app only |
 | AI-generated imagery via OpenRouter | **Not done** (see below) |
 
 ## Repository layout
@@ -37,7 +38,8 @@ Project/                 4D project (Verdant.4DProject, catalog, classes, method
   Sources/Methods/                seed, acceptance and reopen tests, dashboard actions
   Sources/Forms/Dashboard/        main window
   Sources/DatabaseMethods/        onStartup (seeds once, opens dashboard)
-Documentation/           validation record and evidence from test runs
+Documentation/           validation record, evidence from test runs, and GUI captures (validation/gui/)
+scripts/                 verification-only GUI launcher and window-capture script
 site/                    Astro featured site (static)
 .github/workflows/       GitHub Pages workflow (deployed)
 ```
@@ -153,19 +155,22 @@ The per-step log is in [WORKLOG.md](WORKLOG.md).
 
 ## Gaps against INSTRUCTIONS.md and BRIEF.md
 
-Done in the project: a 13-table model with relations; ORDA-based services with transactions for batches, harvests, allocations, nutrients, quality checks and subscriptions; two forms (dashboard and tutorial); the Open-Meteo and GBIF clients; two text-based PDF documents from a custom writer; preferences and themes stored in the data file; saved searches; automated acceptance, reopen and dashboard-control tests.
+Done in the project: a 13-table model with relations; ORDA-based services with transactions; two forms for the dashboard and tutorial, plus an operations-views window with seven views (growing rooms, lifecycle timeline, harvest forecast, production ledger, allocations, nutrients and quality checks, subscriptions); the Open-Meteo and GBIF clients; two text-based PDF documents from a custom writer; preferences and themes stored in the data file; saved searches; automated acceptance, reopen, dashboard-control and views tests.
 
 Still missing:
 - Native 4D print output. Not achieved: the print path could not be confirmed (see VALIDATION.md).
-- Screens for nutrients, quality checks, subscriptions, harvests and allocations. These records exist and are tested through their services, but no window shows them.
-- BRIEF showcase views: a growing-room visualisation, a crop lifecycle timeline, a harvest-forecast chart and a production ledger view. The dashboard shows a list and a detail text only.
-- Analytics, drill-down from aggregates to records, global search and export of selected results.
+- Views are simple lists and bars. There is no analytics, no drill-down from an aggregate to its records, no global search, and no export of selected results.
 - Document numbering, issue versioning and reprint of historical snapshots.
 - A user guide and architecture document beyond this README and the work log.
-- A reproducible guided scenario inside the tutorial; it describes steps but does not drive the data.
+- The tutorial describes steps; it does not drive the data.
 - Preferences other than theme and appearance (default landing page, density, accent colour) are stored but not applied.
 - Hero transitions (optional in INSTRUCTIONS.md) are not used.
 - Multi-user concurrency control beyond transaction-level checks.
+- No button, row selection or filter has been clicked by a person or by automation (see VALIDATION.md).
+
+## GUI captures
+
+`Documentation/validation/gui/` holds captures of the running 4D 21.3 app: the dashboard states, the tutorial steps and the seven operations views. Each state was set in code by a verification-only sequence, not clicked. VALIDATION.md lists them and what remains unverified.
 
 ## Limitations and deferred work
 
