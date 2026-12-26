@@ -23,8 +23,29 @@ var $weekTotal : Real
 var $row : Object
 var $results : Object
 var $folder : 4D.Folder
+var $nutrients : cs.VerdantNutrientService:=cs.VerdantNutrientService.new()
+var $quality : cs.VerdantQualityService:=cs.VerdantQualityService.new()
+var $subs : cs.VerdantSubscriptionService:=cs.VerdantSubscriptionService.new()
+var $prefsService : cs.VerdantPreferences:=cs.VerdantPreferences.new()
+var $searches : cs.VerdantSavedSearch:=cs.VerdantSavedSearch.new()
+var $filter : cs.VerdantBatchFilter:=cs.VerdantBatchFilter.new()
+var $themes : cs.VerdantTheme:=cs.VerdantTheme.new()
+var $reports : cs.VerdantReports:=cs.VerdantReports.new()
+var $npk : cs.NutrientItemsEntity
+var $basilLot : cs.HarvestsEntity
+var $prefs : cs.AppPreferencesEntity
+var $rowsIn : Collection
+var $filtered : Collection
+var $summary : Object
+var $pdfPath : Text
+var $pdfText : Text
+var $pdfResult : Object
+var $subResult : Object
+var $savedCount : Integer
+var $basil : cs.CropVarietiesEntity
 
 $seed:=VD_Seed()
+$basil:=ds.CropVarieties.query("varietyCode = :1"; "BAS-02").first()
 VD_Check($checks; "seed creates three growing rooms, four varieties and four batches"; (ds.GrowingRooms.all().length=3) & (ds.CropVarieties.all().length=4) & (ds.PlantingBatches.all().length=4); "rooms="+String(ds.GrowingRooms.all().length)+" varieties="+String(ds.CropVarieties.all().length)+" batches="+String(ds.PlantingBatches.all().length))
 VD_Check($checks; "seed reports success without error"; (Length($seed.error)=0) & $seed.seeded; $seed.error)
 
@@ -96,6 +117,83 @@ VD_Check($checks; "weekly forecast totals reconcile to batch totals"; Abs($weekT
 $r:=$certificate.build($harvestID)
 File("/PACKAGE/test-results/certificate-sample.txt").setText($r.text)
 VD_Check($checks; "traceability certificate is built from persisted lot"; ($r.success) & (Position("TRACEABILITY CERTIFICATE"; $r.text)>0) & (Position("Northline Subscription"; $r.text)>0); Substring($r.text; 1; 60))
+
+// Nutrient stock: a use decrements stock and writes one use record, atomically.
+$npk:=ds.NutrientItems.query("itemCode = :1"; "NPK-01").first()
+$before:=ds.NutrientUses.all().length
+$r:=$nutrients.consume($batch.ID; $npk.ID; 1; "test")
+VD_Check($checks; "nutrient use on an open batch is accepted"; ($r.success) & (ds.NutrientItems.get($npk.ID).stockQty=(40-3-1)); "stock="+String(ds.NutrientItems.get($npk.ID).stockQty))
+VD_Check($checks; "nutrient use writes exactly one use record"; ds.NutrientUses.all().length=($before+1); "uses="+String(ds.NutrientUses.all().length))
+$r:=$nutrients.consume($batch.ID; $npk.ID; 500; "over-use")
+VD_Check($checks; "nutrient use beyond stock is rejected and changes nothing"; (Not($r.success)) & (ds.NutrientItems.get($npk.ID).stockQty=36) & (ds.NutrientUses.all().length=($before+1)); $r.message)
+$r:=$nutrients.consume(ds.PlantingBatches.query("batchCode = :1"; "VB-2609-01").first().ID; $npk.ID; 1; "closed batch")
+VD_Check($checks; "nutrient use on a closed batch is rejected"; Not($r.success); $r.message)
+$r:=$nutrients.receive($npk.ID; 4)
+VD_Check($checks; "nutrient receipt increases stock"; ($r.success) & (ds.NutrientItems.get($npk.ID).stockQty=40); $r.message)
+
+// Quality control: pass and fail feed the batch status.
+$r:=$quality.record($batch.ID; "pH"; 6.0; 5.5; 6.5; "Test inspector")
+VD_Check($checks; "in-range check records a pass"; ($r.success) & ($r.result="pass"); $r.message)
+$r:=$quality.record(ds.PlantingBatches.query("batchCode = :1"; "VB-2610-02").first().ID; "EC"; 2.4; 0.8; 1.6; "Test inspector")
+VD_Check($checks; "out-of-range check records a fail"; ($r.success) & ($r.result="fail"); $r.message)
+$summary:=$quality.summary(ds.PlantingBatches.query("batchCode = :1"; "VB-2610-02").first().ID)
+VD_Check($checks; "batch with a failed check reports FAIL"; $summary.status="FAIL"; "status="+$summary.status)
+$summary:=$quality.summary(ds.PlantingBatches.query("batchCode = :1"; "VB-2612-04").first().ID)
+VD_Check($checks; "batch without checks reports NONE"; $summary.status="NONE"; "status="+$summary.status)
+$r:=$quality.record($batch.ID; "pH"; 7; 6.5; 5.5; "bad range")
+VD_Check($checks; "check with inverted range is rejected"; Not($r.success); $r.message)
+
+// Subscriptions: duplicate codes rejected, weekly grams booked once per harvest, never over balance.
+$r:=$subs.create("SUB-002"; "Duplicate Co"; $basil.ID; 100; !2026-12-01!)
+VD_Check($checks; "duplicate subscription code is rejected"; Not($r.success); $r.message)
+$basilLot:=ds.Harvests.query("lotCode = :1"; "VH-2026-0002").first()
+$subResult:=$subs.allocateDue($basilLot.ID)
+VD_Check($checks; "active subscription is booked against the basil lot"; $subResult.booked=1; "booked="+String($subResult.booked))
+VD_Check($checks; "subscription booking reduces the lot balance by weekly grams"; $harvests.availableGrams($basilLot.ID)=(2100-400); "available="+String($harvests.availableGrams($basilLot.ID)))
+$subResult:=$subs.allocateDue($basilLot.ID)
+VD_Check($checks; "repeat allocation for the same harvest books nothing twice"; ($subResult.booked=0) & ($subResult.skipped>=1); "booked="+String($subResult.booked))
+$r:=$subs.create("SUB-099"; "Oversized Co"; $basil.ID; 99999; !2026-12-01!)
+$subResult:=$subs.allocateDue($basilLot.ID)
+VD_Check($checks; "subscription larger than the balance is not booked"; ($subResult.booked=0) & ($subResult.messages.length>=1) & ($harvests.availableGrams($basilLot.ID)=(2100-400)); String($subResult.messages.length)+" message(s); booked="+String($subResult.booked)+" skipped="+String($subResult.skipped)+" create="+$r.message+" subs="+String(ds.Subscriptions.all().length))
+
+// Preferences: defaults on first use, validated save, persisted in the data file.
+$prefs:=$prefsService.current()
+VD_Check($checks; "preferences record is created with defaults"; ($prefs.theme="Verdant Classic") & ($prefs.appearance="light"); $prefs.theme+" / "+$prefs.appearance)
+$r:=$prefsService.update("Orchard"; "dark"; "Deptford")
+VD_Check($checks; "valid preferences are saved"; $r.success; $r.message)
+$r:=$prefsService.update("Neon Pink"; "dark"; "Deptford")
+VD_Check($checks; "unknown theme is rejected"; Not($r.success); $r.message)
+$r:=$prefsService.update("Orchard"; "sepia"; "Deptford")
+VD_Check($checks; "unknown appearance is rejected"; Not($r.success); $r.message)
+$prefs:=ds.AppPreferences.all().first()
+VD_Check($checks; "saved preferences are read back from the data file"; ($prefs.theme="Orchard") & ($prefs.appearance="dark") & ($prefs.defaultRegion="Deptford"); $prefs.theme+" / "+$prefs.appearance)
+VD_Check($checks; "dark appearance changes the paper colour token"; $themes.tokens("Orchard"; "dark").paper#$themes.tokens("Orchard"; "light").paper; "dark paper="+$themes.tokens("Orchard"; "dark").paper)
+
+// Saved searches and filtering of the batch list.
+$r:=$searches.save("Harvesting now"; "harvesting"; "")
+VD_Check($checks; "saved search is stored"; $r.success; $r.message)
+$r:=$searches.save("Harvesting now"; "harvesting"; "")
+VD_Check($checks; "duplicate saved search name is rejected"; Not($r.success); $r.message)
+VD_Check($checks; "saved search list contains the stored search"; $searches.list().length>=1; "count="+String($searches.list().length))
+
+$rowsIn:=New collection
+$rowsIn.push({batchCode: "VB-A"; variety: "Thai basil"; room: "VR-02"; state: "harvesting"})
+$rowsIn.push({batchCode: "VB-B"; variety: "Curly kale"; room: "VR-01"; state: "growing"})
+$rowsIn.push({batchCode: "VB-C"; variety: "Pea shoots"; room: "VR-03"; state: "harvesting"})
+$filtered:=$filter.apply($rowsIn; "harvesting"; "")
+VD_Check($checks; "state filter keeps only matching batches"; $filtered.length=2; "rows="+String($filtered.length))
+$filtered:=$filter.apply($rowsIn; "all"; "kale")
+VD_Check($checks; "text filter matches crop names case-insensitively"; ($filtered.length=1) & ($filtered[0].batchCode="VB-B"); "rows="+String($filtered.length))
+
+// PDF documents: files exist, are non-empty and start with the PDF header.
+$pdfPath:="/PACKAGE/test-results/certificate-"+$basilLot.lotCode+".pdf"
+$pdfResult:=$reports.certificatePDF($basilLot.ID; $pdfPath)
+$pdfText:=File($pdfPath).getText()
+VD_Check($checks; "certificate PDF file exists and is non-empty"; ($pdfResult.success) & File($pdfPath).exists & (File($pdfPath).size>0) & (Position("%PDF-1.4"; $pdfText)=1); "bytes="+String($pdfResult.bytes)+" pages="+String($pdfResult.pages))
+$pdfPath:="/PACKAGE/test-results/production-report.pdf"
+$pdfResult:=$reports.productionPDF($pdfPath)
+$pdfText:=File($pdfPath).getText()
+VD_Check($checks; "production report PDF file exists and is non-empty"; ($pdfResult.success) & File($pdfPath).exists & (File($pdfPath).size>0) & (Position("%PDF-1.4"; $pdfText)=1); "bytes="+String($pdfResult.bytes)+" pages="+String($pdfResult.pages))
 
 // External services: real requests, reported honestly; not part of core integrity.
 $results:=New object

@@ -35,9 +35,21 @@ Function build($harvestID : Integer) : Object
 		$lines.push("  "+$change.changedAt+"  "+$change.fromState+" → "+$change.toState)
 	End for each
 	$lines.push("")
+	$lines.push("QUALITY CONTROL")
+	var $qc : cs.QualityChecksEntity
+	var $qcSummary : Object:=cs.VerdantQualityService.new().summary($batch.ID)
+	For each ($qc; ds.QualityChecks.query("batchID = :1"; $batch.ID).orderBy("ID asc"))
+		$lines.push("  "+VD_IsoDate($qc.checkedOn)+"  "+$qc.checkType+"  "+String($qc.measured)+"  range "+String($qc.minValue)+"-"+String($qc.maxValue)+"  "+Uppercase($qc.result)+"  "+$qc.inspector)
+	End for each
+	$lines.push("  Batch status  "+$qcSummary.status)
+	$lines.push("")
 	$lines.push("ALLOCATIONS")
 	For each ($alloc; ds.Allocations.query("harvestID = :1"; $harvestID).orderBy("ID asc"))
-		$lines.push("  "+$alloc.customer+"  "+String($alloc.grams; "###,##0")+" g")
+		If ($alloc.subscriptionID>0)
+			$lines.push("  "+$alloc.customer+"  "+String($alloc.grams; "###,##0")+" g  (subscription)")
+		Else
+			$lines.push("  "+$alloc.customer+"  "+String($alloc.grams; "###,##0")+" g")
+		End if
 	End for each
 	$lines.push("  Remaining unallocated  "+String(cs.VerdantHarvestService.new().availableGrams($harvestID); "###,##0")+" g")
 

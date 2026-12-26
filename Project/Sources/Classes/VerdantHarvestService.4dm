@@ -59,6 +59,10 @@ Function availableGrams($harvestID : Integer) : Real
 
 // Allocates $grams of a harvest to a customer. Over-allocation is rejected.
 Function allocate($harvestID : Integer; $customer : Text; $grams : Real) : Object
+	return This.allocateForSubscription($harvestID; $customer; $grams; 0)
+
+// Same as allocate(), with the subscription that created the booking (0 for none).
+Function allocateForSubscription($harvestID : Integer; $customer : Text; $grams : Real; $subscriptionID : Integer) : Object
 	var $result : Object:={success: False; message: ""}
 	var $allocation : cs.AllocationsEntity
 	var $remaining : Real
@@ -90,6 +94,7 @@ Function allocate($harvestID : Integer; $customer : Text; $grams : Real) : Objec
 		$allocation.customer:=$customer
 		$allocation.grams:=$grams
 		$allocation.allocatedOn:=Current date
+		$allocation.subscriptionID:=$subscriptionID
 		$allocation.save()
 		VALIDATE TRANSACTION
 		$result.success:=True

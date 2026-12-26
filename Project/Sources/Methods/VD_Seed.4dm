@@ -124,6 +124,42 @@ $service.advance($r.batchID; "growing")
 
 $service.create("VB-2612-04"; $pea.ID; $room3.ID; 12; !2026-12-10!)
 
+// Nutrient stock, quality checks and subscriptions (all through the services).
+var $nutrientNPK : cs.NutrientItemsEntity
+var $nutrientCa : cs.NutrientItemsEntity
+var $qualityService : cs.VerdantQualityService:=cs.VerdantQualityService.new()
+var $nutrientService : cs.VerdantNutrientService:=cs.VerdantNutrientService.new()
+var $subService : cs.VerdantSubscriptionService:=cs.VerdantSubscriptionService.new()
+var $butterBatch : cs.PlantingBatchesEntity:=ds.PlantingBatches.query("batchCode = :1"; "VB-2609-01").first()
+var $basilBatch : cs.PlantingBatchesEntity:=ds.PlantingBatches.query("batchCode = :1"; "VB-2610-02").first()
+
+$nutrientNPK:=ds.NutrientItems.new()
+$nutrientNPK.itemCode:="NPK-01"
+$nutrientNPK.itemName:="Nutrient A (3-1-4)"
+$nutrientNPK.unit:="L"
+$nutrientNPK.stockQty:=40
+$nutrientNPK.reorderLevel:=10
+$nutrientNPK.supplier:="Hydro Supply Co"
+$nutrientNPK.save()
+
+$nutrientCa:=ds.NutrientItems.new()
+$nutrientCa.itemCode:="CAL-02"
+$nutrientCa.itemName:="Calcium nitrate"
+$nutrientCa.unit:="kg"
+$nutrientCa.stockQty:=12
+$nutrientCa.reorderLevel:=5
+$nutrientCa.supplier:="Hydro Supply Co"
+$nutrientCa.save()
+
+$nutrientService.consume($basilBatch.ID; $nutrientNPK.ID; 3; "weekly feed")
+
+$qualityService.record($butterBatch.ID; "pH"; 5.9; 5.5; 6.5; "M. Okafor")
+$qualityService.record($butterBatch.ID; "EC (mS/cm)"; 1.2; 0.8; 1.6; "M. Okafor")
+$qualityService.record($basilBatch.ID; "pH"; 7.1; 5.5; 6.5; "M. Okafor")
+
+$subService.create("SUB-001"; "Riverside Kitchens"; $butter.ID; 600; !2026-09-01!)
+$subService.create("SUB-002"; "Northline Subscription"; $basil.ID; 400; !2026-10-01!)
+
 // Environmental readings for each room (deterministic values).
 $reading:=ds.EnvReadings.new()
 $reading.roomID:=$room1.ID
