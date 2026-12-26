@@ -27,6 +27,13 @@ Function advance($batchID : Integer; $toState : Text) : Object
 		return $result
 	End if
 
+	// A closed batch has no next state: nextState() returns "", so an empty target
+	// must be refused here, before the equality check (which would otherwise pass).
+	If (Length($toState)=0)
+		$result.message:="Batch "+$batch.batchCode+" is "+$batch.state+"; there is no next state."
+		return $result
+	End if
+
 	If ($batch.state=$toState)
 		$result.success:=True
 		$result.idempotent:=True

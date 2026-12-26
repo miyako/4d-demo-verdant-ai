@@ -1,0 +1,236 @@
+{
+	"passed": 46,
+	"total": 46,
+	"checks": [
+		{
+			"label": "advance: unknown batch refused",
+			"passed": true,
+			"detail": "Batch 999999 does not exist."
+		},
+		{
+			"label": "advance: empty target state refused",
+			"passed": true,
+			"detail": "Batch VB-2611-03 is harvesting; there is no next state."
+		},
+		{
+			"label": "advance: a closed batch cannot be advanced (no next state)",
+			"passed": true,
+			"detail": "state=closed Batch VB-2609-01 is closed; there is no next state."
+		},
+		{
+			"label": "advance: skipping from sown to closed refused",
+			"passed": true,
+			"detail": "Invalid transition sown → closed."
+		},
+		{
+			"label": "create: empty batch code refused",
+			"passed": true,
+			"detail": "A batch code is required."
+		},
+		{
+			"label": "create: zero trays refused",
+			"passed": true,
+			"detail": "A batch needs at least one tray."
+		},
+		{
+			"label": "create: unknown variety refused",
+			"passed": true,
+			"detail": "Unknown crop variety."
+		},
+		{
+			"label": "create: unknown room refused",
+			"passed": true,
+			"detail": "Unknown growing room."
+		},
+		{
+			"label": "create: duplicate batch code refused",
+			"passed": true,
+			"detail": "Batch code VB-2611-03 already exists."
+		},
+		{
+			"label": "harvest: unknown batch refused",
+			"passed": true,
+			"detail": "Batch does not exist."
+		},
+		{
+			"label": "harvest: batch not harvesting refused",
+			"passed": true,
+			"detail": "Harvests can only be recorded while the batch is harvesting (currently sown)."
+		},
+		{
+			"label": "harvest: negative weight refused",
+			"passed": true,
+			"detail": "Harvest weights cannot be negative."
+		},
+		{
+			"label": "harvest: zero total refused",
+			"passed": true,
+			"detail": "Harvest weight must be greater than zero."
+		},
+		{
+			"label": "allocate: empty customer refused",
+			"passed": true,
+			"detail": "A customer is required."
+		},
+		{
+			"label": "allocate: zero grams refused",
+			"passed": true,
+			"detail": "Allocation must be greater than zero grams."
+		},
+		{
+			"label": "allocate: negative grams refused",
+			"passed": true,
+			"detail": "Allocation must be greater than zero grams."
+		},
+		{
+			"label": "allocate: unknown lot refused",
+			"passed": true,
+			"detail": "Harvest does not exist."
+		},
+		{
+			"label": "allocate: more than the lot refused",
+			"passed": true,
+			"detail": "Only 1,700 g remain on this lot; 999,999 g requested."
+		},
+		{
+			"label": "available grams of an unknown lot is zero",
+			"passed": true,
+			"detail": "value=0"
+		},
+		{
+			"label": "nutrient receipt: zero refused",
+			"passed": true,
+			"detail": "Received quantity must be greater than zero."
+		},
+		{
+			"label": "nutrient receipt: negative refused",
+			"passed": true,
+			"detail": "Received quantity must be greater than zero."
+		},
+		{
+			"label": "nutrient receipt: unknown item refused",
+			"passed": true,
+			"detail": "Nutrient item does not exist."
+		},
+		{
+			"label": "nutrient use: zero refused",
+			"passed": true,
+			"detail": "Quantity used must be greater than zero."
+		},
+		{
+			"label": "nutrient use: unknown batch refused",
+			"passed": true,
+			"detail": "Batch does not exist."
+		},
+		{
+			"label": "nutrient use: unknown item refused",
+			"passed": true,
+			"detail": "Nutrient item does not exist."
+		},
+		{
+			"label": "nutrient use: more than stock refused",
+			"passed": true,
+			"detail": "Only 40 L of Nutrient A (3-1-4) in stock; 999999 requested."
+		},
+		{
+			"label": "quality check: unknown batch refused",
+			"passed": true,
+			"detail": "Batch does not exist."
+		},
+		{
+			"label": "quality check: empty type refused",
+			"passed": true,
+			"detail": "A check type is required."
+		},
+		{
+			"label": "quality check: inverted range refused",
+			"passed": true,
+			"detail": "Minimum must not exceed maximum."
+		},
+		{
+			"label": "subscription: empty code refused",
+			"passed": true,
+			"detail": "A subscription code and customer are required."
+		},
+		{
+			"label": "subscription: empty customer refused",
+			"passed": true,
+			"detail": "A subscription code and customer are required."
+		},
+		{
+			"label": "subscription: zero weekly grams refused",
+			"passed": true,
+			"detail": "Weekly grams must be greater than zero."
+		},
+		{
+			"label": "subscription: unknown variety refused",
+			"passed": true,
+			"detail": "Unknown crop variety."
+		},
+		{
+			"label": "subscription: duplicate code refused",
+			"passed": true,
+			"detail": "Subscription code SUB-002 already exists."
+		},
+		{
+			"label": "subscription booking: unknown harvest reports a message",
+			"passed": true,
+			"detail": "messages=1"
+		},
+		{
+			"label": "preferences: unknown theme refused",
+			"passed": true,
+			"detail": "Unknown theme Neon."
+		},
+		{
+			"label": "preferences: unknown appearance refused",
+			"passed": true,
+			"detail": "Appearance must be light or dark."
+		},
+		{
+			"label": "saved search: empty name refused",
+			"passed": true,
+			"detail": "A name is required for the saved search."
+		},
+		{
+			"label": "saved search: duplicate name refused",
+			"passed": true,
+			"detail": "A saved search named Dup-221271 already exists."
+		},
+		{
+			"label": "certificate: unknown lot refused",
+			"passed": true,
+			"detail": "Harvest does not exist."
+		},
+		{
+			"label": "certificate PDF: unknown lot refused, no file",
+			"passed": true,
+			"detail": "Harvest does not exist."
+		},
+		{
+			"label": "weather: out-of-range coordinates return a message, not a crash",
+			"passed": true,
+			"detail": "Open-Meteo returned HTTP 400."
+		},
+		{
+			"label": "taxon: empty name returns a result without a usage key",
+			"passed": true,
+			"detail": "GBIF has no match for ."
+		},
+		{
+			"label": "url encoding of an empty value is empty",
+			"passed": true,
+			"detail": "value="
+		},
+		{
+			"label": "batch filter with no rows returns no rows",
+			"passed": true,
+			"detail": "ok"
+		},
+		{
+			"label": "no record count changed by the invalid calls (except the one valid search from this run)",
+			"passed": true,
+			"detail": "{\"batches\":4,\"harvests\":3,\"allocations\":4,\"uses\":2,\"checks\":5,\"subs\":3,\"searches\":2,\"stock\":40,\"state\":\"sown\"}"
+		}
+	]
+}

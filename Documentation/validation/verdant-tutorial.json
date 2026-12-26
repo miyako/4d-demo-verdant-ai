@@ -1,0 +1,61 @@
+{
+	"passed": 11,
+	"total": 11,
+	"checks": [
+		{
+			"label": "tutorial starts unfinished at step 1",
+			"passed": true,
+			"detail": "done=0"
+		},
+		{
+			"label": "leaving mid-tutorial keeps the position",
+			"passed": true,
+			"detail": "step=3"
+		},
+		{
+			"label": "resume continues from the same step after reopening",
+			"passed": true,
+			"detail": "start=3"
+		},
+		{
+			"label": "unfinished tutorial is still shown at startup",
+			"passed": true,
+			"detail": "done=0"
+		},
+		{
+			"label": "replay starts at step 1 regardless of the saved position",
+			"passed": true,
+			"detail": "start=0"
+		},
+		{
+			"label": "skip marks the tutorial complete",
+			"passed": true,
+			"detail": "done=1"
+		},
+		{
+			"label": "a completed tutorial starts at step 1 on resume",
+			"passed": true,
+			"detail": "start=0"
+		},
+		{
+			"label": "replay still works after skip",
+			"passed": true,
+			"detail": "start=0"
+		},
+		{
+			"label": "replay does not reset completion",
+			"passed": true,
+			"detail": "done=1"
+		},
+		{
+			"label": "tutorial navigation stops at the first step",
+			"passed": true,
+			"detail": "index=0"
+		},
+		{
+			"label": "tutorial navigation stops at the last step",
+			"passed": true,
+			"detail": "index=5"
+		}
+	]
+}

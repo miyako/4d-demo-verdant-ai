@@ -58,3 +58,28 @@ Function markTutorialDone() : Object
 	$prefs.save()
 	VALIDATE TRANSACTION
 	return {success: True}
+
+// Tutorial position, kept while the tutorial is open or closed mid-way.
+Function setTutorialStep($index : Integer) : Object
+	var $prefs : cs.AppPreferencesEntity:=This.current()
+	START TRANSACTION
+	$prefs.tutorialStep:=$index
+	$prefs.save()
+	VALIDATE TRANSACTION
+	return {success: True; step: $index}
+
+Function tutorialStep() : Integer
+	return This.current().tutorialStep
+
+// Replay always starts at the first step. Resume continues from the saved step
+// while the tutorial is unfinished; a finished tutorial starts at the first step.
+Function startIndex($replay : Boolean) : Integer
+	var $prefs : cs.AppPreferencesEntity:=This.current()
+	If ($replay)
+		return 0
+	End if
+	If ($prefs.tutorialDone=1)
+		return 0
+	End if
+	return $prefs.tutorialStep
+

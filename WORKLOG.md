@@ -81,3 +81,17 @@ Commits: 79c8931 (native print, forecast validation). This round's docs commit f
 
 Tokens: no measurement available in this environment.
 
+### Round 5 (final pass) time log and fixes (UTC clock readings)
+
+| Time (UTC) | Checkpoint |
+|---|---|
+| 13:14:48 | Round start (final pass) |
+| 13:2x | Tutorial resume, replay and skip implemented; catalog gains AppPreferences.tutorialStep; VD_TestTutorial 11/11 |
+| 13:20:35 | Invalid-input pass (VD_TestInvalid) written and run; all suites pass |
+
+Bugs found and fixed this round:
+- **Closed batch advance wrote an empty state.** `VerdantBatchService.advance` compared `""` with `""` when a closed batch had no next state, so the batch's state became `""`. Found by the invalid-input pass; fixed by refusing an empty target before the equality check. Reproduced before the fix (state became empty), passes after.
+- No other product bug was found by the invalid-input pass (46 checks: every service and the PDF and external-API entry points). Four failures were in the test itself (wrong expected transitions, one-line statements 4D rejects, a repeated name) and were corrected in the test.
+
+Tokens: no measurement available in this environment.
+

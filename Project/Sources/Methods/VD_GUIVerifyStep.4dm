@@ -66,7 +66,7 @@ Case of
 
 	: ($step=9)
 		SET TIMER(0)
-		VD_DashboardTutorial()
+		VD_DashboardTutorial(0; ""; "")
 		SET TIMER(120)
 		Form.pending:="dashboard-09-after-tutorial"
 
@@ -75,6 +75,32 @@ Case of
 		VD_DashboardViews()
 		SET TIMER(120)
 		Form.pending:="dashboard-10-after-views"
+
+	: ($step=11)
+		// Resume: an unfinished tutorial left at step 4 reopens at step 4.
+		SET TIMER(0)
+		cs.VerdantPreferences.new().update("Verdant Classic"; "light"; "Hackney Wick")
+		cs.VerdantPreferences.new().markTutorialDone()
+		cs.VerdantPreferences.new().setTutorialStep(3)
+		VD_ResetTutorialFlag(False)
+		VD_DashboardTutorial(cs.VerdantPreferences.new().startIndex(False); "once"; "")
+		SET TIMER(120)
+		Form.pending:="dashboard-11-after-resume"
+
+	: ($step=12)
+		// Replay: a finished tutorial reopens from step 1 by the Replay button.
+		SET TIMER(0)
+		VD_DashboardTutorial(cs.VerdantPreferences.new().startIndex(True); "once"; "")
+		SET TIMER(120)
+		Form.pending:="dashboard-12-after-replay"
+
+	: ($step=13)
+		// Skip: Done at step 2 marks the tutorial complete.
+		SET TIMER(0)
+		VD_ResetTutorialFlag(False)
+		VD_DashboardTutorial(1; "once"; "skip")
+		SET TIMER(120)
+		Form.pending:="dashboard-13-after-skip"
 
 	Else
 		SET TIMER(0)
