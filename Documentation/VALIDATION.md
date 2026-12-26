@@ -2,6 +2,28 @@
 
 Environment: macOS, tool4d from 4D 21.3 LTS (build 100719), project compatibility version 2100. All checks below were run headlessly with tool4d unless marked otherwise. Evidence files are in `Documentation/validation/`.
 
+## Brief acceptance gates (final pass)
+
+Each gate is graded pass, fail or not tested. Headless evidence is a tool4d run on a fresh or existing data file; runtime evidence is a screencapture of the running 4D 21.3 app (`Documentation/validation/gui/runtime-*.png`).
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Clean first launch: fresh data file, seed runs, dashboard opens | Partly: the seed on a fresh file passes; the GUI first launch with the normal startup path is **not tested** (the GUI runs used the existing `Project/Data` file, and the normal path shows the tutorial, which the capture run does not exercise) | `verdant-acceptance.json` ("seed creates three growing rooms…"); `runtime-tutorial-01` from the round 2 normal start |
+| Second launch, no duplicate seed | Pass | `verdant-acceptance.json` ("second seed does not duplicate data"); `verdant-views.json` (4 batches listed once each in `runtime-views-02-timeline.png`) |
+| Positive scenario (sample lot, roast-to-harvest-to-allocation, forecast, certificate) | Pass | `verdant-acceptance.json` 54/54 |
+| Invalid input rejected, no record changed | Pass | `verdant-invalid.json` 46/46 (every service: batches, harvests, allocations, nutrients, quality, subscriptions, preferences, saved searches, certificate, PDF, external API, filter) |
+| Save, close, reopen | Pass (second process, same data file) | `verdant-reopen.json` 10/10 |
+| Seed idempotence | Pass | `verdant-acceptance.json` (second seed); the GUI reopen shows no extra seed records |
+| Tutorial skip | Pass (headless); runtime capture of the step before Done | `verdant-tutorial.json`; `runtime-tutorial-skip-step2.png` |
+| Tutorial resume (leave mid-way, reopen, continue at the same step) | Pass (headless); runtime capture | `verdant-tutorial.json`; `runtime-tutorial-resume-step4.png` |
+| Tutorial replay (from step 1 after completion) | Pass (headless); runtime capture | `verdant-tutorial.json`; `runtime-tutorial-replay-step1.png` |
+| Report (production PDF) | Pass: native print, read back as text | `production-report.pdf` (1 page), `pdftotext` output matches the records |
+| Runtime capture of the default first window | Pass: the dashboard default state | `runtime-dashboard-01-default.png` (captured by the flag sequence, not by a normal first start) |
+
+Not tested: a GUI first launch on a brand-new data file through the normal startup path, and any click by a person or by automation (see the GUI section).
+
+Failures found and fixed in this pass: one (see WORKLOG, round 5): advancing a closed batch wrote an empty state. Fixed and covered by `verdant-invalid.json`.
+
 ## Gates
 
 | Gate | Command | Result |
