@@ -1,0 +1,26 @@
+# Work log
+
+Times are UTC from the environment clock (Japan local time is UTC+9).
+Token figures are a proxy taken from the session's remaining-budget counter (it started at 15,000,000). They are not billed token counts.
+
+Only the timestamps and counter readings below were observed. Other times are not recorded because the clock was not read at those points.
+
+| Time (UTC) | Checkpoint | Budget counter left | Notes |
+|---|---|---|---|
+| 10:38:03 | Session start | 15,000,000 | Read INSTRUCTIONS.md, BRIEF.md, README.md |
+| (after first reads) | Environment check | 14,924,656 | OPENROUTER_API_KEY not set; openrouter MCP returned 401 (AUTH_HEADER_REJECTED) |
+| 10:48:05 | Last clock reading before the Pages workflow | 14,794,729 | Acceptance 24/24, reopen 5/5, Astro build passing |
+| 10:49:13 | Wrap-up (README and WORKLOG totals) | about 14.78 million | Total duration 11 min 10 s; about 220,000 tokens used (estimate) |
+
+Work in order: 4D catalog and project; domain classes; Dashboard form and object methods; compile gate; acceptance and reopen tests; Astro site; validation record; this log.
+
+## Defects found and fixed
+
+- `VerdantForecast`: an object literal used `;` separators and an undefined `Week number` command. Replaced with commas and a Monday-of-week bucket.
+- `ds.startTransaction` / `ds.commit` / `ds.rollBack` are not available on the 4D 21.3 datastore object. Replaced with `START TRANSACTION`, `VALIDATE TRANSACTION`, `CANCEL TRANSACTION`.
+- `Harvests.lotCode` was not-null, so the first save failed. The lot code is now assigned after the first save and the field is no longer not-null.
+- Acceptance test: it tried to skip a state from a batch already in `growing`, which is a valid transition. It now uses a `sown` batch.
+- Reopen test: the expected state for VB-2611-03 was wrong after the acceptance run advanced it. Corrected.
+- Dates printed as `2026-10-15T00:00:00` because `ISO date` includes a time. Replaced with `VD_IsoDate`.
+- Timestamps printed as `2026-12-26T00:00:00 19:43:44`. Replaced with `VD_Timestamp`.
+- Dashboard form: `multiline` was `true`; the 4D schema requires `"yes"`.
