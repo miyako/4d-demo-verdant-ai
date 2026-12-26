@@ -169,6 +169,10 @@ $prefs:=ds.AppPreferences.all().first()
 VD_Check($checks; "saved preferences are read back from the data file"; ($prefs.theme="Orchard") & ($prefs.appearance="dark") & ($prefs.defaultRegion="Deptford"); $prefs.theme+" / "+$prefs.appearance)
 VD_Check($checks; "dark appearance changes the paper colour token"; $themes.tokens("Orchard"; "dark").paper#$themes.tokens("Orchard"; "light").paper; "dark paper="+$themes.tokens("Orchard"; "dark").paper)
 
+// Tutorial content and colour conversion used by the dashboard.
+VD_Check($checks; "guided tutorial has six steps with titles"; (cs.VerdantTutorial.new().steps().length=6) & (cs.VerdantTutorial.new().steps()[0].title#""); "steps="+String(cs.VerdantTutorial.new().steps().length))
+VD_Check($checks; "theme colour conversion matches the hex value"; $themes.rgb("#7FB069")=8368233; "rgb="+String($themes.rgb("#7FB069")))
+
 // Saved searches and filtering of the batch list.
 $r:=$searches.save("Harvesting now"; "harvesting"; "")
 VD_Check($checks; "saved search is stored"; $r.success; $r.message)

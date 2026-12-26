@@ -90,9 +90,9 @@
 					"type": "input",
 					"dataSource": "Form.statusText",
 					"dataSourceTypeHint": "text",
-					"left": 560,
+					"left": 520,
 					"top": 22,
-					"width": 496,
+					"width": 320,
 					"height": 32,
 					"fontSize": 13,
 					"fontFamily": "Helvetica Neue",
@@ -108,7 +108,7 @@
 					"text": "OPEN BATCHES  ·  expected harvest = sown date + variety cycle",
 					"left": 24,
 					"top": 96,
-					"width": 700,
+					"width": 500,
 					"height": 18,
 					"fontSize": 11,
 					"fontFamily": "Helvetica Neue",
@@ -350,6 +350,150 @@
 					"fontFamily": "Helvetica Neue",
 					"stroke": "#5B7A6A",
 					"textAlign": "left"
+				},
+				"btnTheme": {
+					"type": "button",
+					"text": "Theme",
+					"left": 852,
+					"top": 22,
+					"width": 100,
+					"height": 32,
+					"style": "regular",
+					"fontSize": 12,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnTheme.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnTutorial": {
+					"type": "button",
+					"text": "Tutorial",
+					"left": 962,
+					"top": 22,
+					"width": 100,
+					"height": 32,
+					"style": "regular",
+					"fontSize": 12,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnTutorial.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"stateFilter": {
+					"type": "input",
+					"dataSource": "Form.stateFilter",
+					"dataSourceTypeHint": "text",
+					"left": 540,
+					"top": 92,
+					"width": 150,
+					"height": 22,
+					"fontSize": 13,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "#FFFFFF",
+					"enterable": true,
+					"borderStyle": "solid",
+					"borderRadius": 4
+				},
+				"textFilter": {
+					"type": "input",
+					"dataSource": "Form.textFilter",
+					"dataSourceTypeHint": "text",
+					"left": 696,
+					"top": 92,
+					"width": 220,
+					"height": 22,
+					"fontSize": 13,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "#FFFFFF",
+					"enterable": true,
+					"borderStyle": "solid",
+					"borderRadius": 4
+				},
+				"btnFilter": {
+					"type": "button",
+					"text": "Apply filter",
+					"left": 922,
+					"top": 90,
+					"width": 134,
+					"height": 26,
+					"style": "regular",
+					"fontSize": 12,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnFilter.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnSaveSearch": {
+					"type": "button",
+					"text": "Save search",
+					"left": 690,
+					"top": 628,
+					"width": 176,
+					"height": 34,
+					"style": "regular",
+					"fontSize": 12,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnSaveSearch.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnNextSearch": {
+					"type": "button",
+					"text": "Next saved search",
+					"left": 878,
+					"top": 628,
+					"width": 178,
+					"height": 34,
+					"style": "regular",
+					"fontSize": 12,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnNextSearch.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnCertPDF": {
+					"type": "button",
+					"text": "Certificate PDF",
+					"left": 690,
+					"top": 670,
+					"width": 176,
+					"height": 34,
+					"style": "regular",
+					"fontSize": 12,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnCertPDF.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnReportPDF": {
+					"type": "button",
+					"text": "Production PDF",
+					"left": 878,
+					"top": 670,
+					"width": 178,
+					"height": 34,
+					"style": "regular",
+					"fontSize": 12,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnReportPDF.4dm",
+					"events": [
+						"onClick"
+					]
 				}
 			}
 		}

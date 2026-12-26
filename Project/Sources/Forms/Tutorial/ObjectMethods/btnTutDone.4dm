@@ -1,0 +1,2 @@
+// Closes the tutorial.
+CANCEL

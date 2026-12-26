@@ -29,7 +29,12 @@ Function tokens($theme : Text; $appearance : Text) : Object
 
 // Converts "#RRGGBB" to the integer colour used by OBJECT SET RGB COLORS.
 Function rgb($hex : Text) : Integer
-	var $r : Integer:=Num("0x"+Substring($hex; 2; 2))
-	var $g : Integer:=Num("0x"+Substring($hex; 4; 2))
-	var $b : Integer:=Num("0x"+Substring($hex; 6; 2))
-	return ($r*65536)+($g*256)+$b
+	var $digits : Text:="0123456789ABCDEF"
+	var $value : Integer:=0
+	var $i : Integer
+	var $c : Text
+	For ($i; 2; 7)
+		$c:=Uppercase(Substring($hex; $i; 1))
+		$value:=($value*16)+(Position($c; $digits)-1)
+	End for
+	return $value

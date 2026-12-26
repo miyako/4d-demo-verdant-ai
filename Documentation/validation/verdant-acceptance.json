@@ -1,6 +1,6 @@
 {
-	"passed": 24,
-	"total": 24,
+	"passed": 54,
+	"total": 54,
 	"checks": [
 		{
 			"label": "seed creates three growing rooms, four varieties and four batches",
@@ -113,6 +113,156 @@
 			"detail": "VERDANT — TRACEABILITY CERTIFICATE\nLot VH-2026-0003\n\nBatch  "
 		},
 		{
+			"label": "nutrient use on an open batch is accepted",
+			"passed": true,
+			"detail": "stock=36"
+		},
+		{
+			"label": "nutrient use writes exactly one use record",
+			"passed": true,
+			"detail": "uses=2"
+		},
+		{
+			"label": "nutrient use beyond stock is rejected and changes nothing",
+			"passed": true,
+			"detail": "Only 36 L of Nutrient A (3-1-4) in stock; 500 requested."
+		},
+		{
+			"label": "nutrient use on a closed batch is rejected",
+			"passed": true,
+			"detail": "Batch VB-2609-01 is closed; nutrients cannot be applied."
+		},
+		{
+			"label": "nutrient receipt increases stock",
+			"passed": true,
+			"detail": "Nutrient A (3-1-4) stock is now 40 L."
+		},
+		{
+			"label": "in-range check records a pass",
+			"passed": true,
+			"detail": "pH 6 recorded as pass."
+		},
+		{
+			"label": "out-of-range check records a fail",
+			"passed": true,
+			"detail": "EC 2.4 recorded as fail."
+		},
+		{
+			"label": "batch with a failed check reports FAIL",
+			"passed": true,
+			"detail": "status=FAIL"
+		},
+		{
+			"label": "batch without checks reports NONE",
+			"passed": true,
+			"detail": "status=NONE"
+		},
+		{
+			"label": "check with inverted range is rejected",
+			"passed": true,
+			"detail": "Minimum must not exceed maximum."
+		},
+		{
+			"label": "duplicate subscription code is rejected",
+			"passed": true,
+			"detail": "Subscription code SUB-002 already exists."
+		},
+		{
+			"label": "active subscription is booked against the basil lot",
+			"passed": true,
+			"detail": "booked=1"
+		},
+		{
+			"label": "subscription booking reduces the lot balance by weekly grams",
+			"passed": true,
+			"detail": "available=1700"
+		},
+		{
+			"label": "repeat allocation for the same harvest books nothing twice",
+			"passed": true,
+			"detail": "booked=0"
+		},
+		{
+			"label": "subscription larger than the balance is not booked",
+			"passed": true,
+			"detail": "1 message(s); booked=0 skipped=2 create=Subscription SUB-099 created. subs=3"
+		},
+		{
+			"label": "preferences record is created with defaults",
+			"passed": true,
+			"detail": "Verdant Classic / light"
+		},
+		{
+			"label": "valid preferences are saved",
+			"passed": true,
+			"detail": "Preferences saved: Orchard, dark, Deptford."
+		},
+		{
+			"label": "unknown theme is rejected",
+			"passed": true,
+			"detail": "Unknown theme Neon Pink."
+		},
+		{
+			"label": "unknown appearance is rejected",
+			"passed": true,
+			"detail": "Appearance must be light or dark."
+		},
+		{
+			"label": "saved preferences are read back from the data file",
+			"passed": true,
+			"detail": "Orchard / dark"
+		},
+		{
+			"label": "dark appearance changes the paper colour token",
+			"passed": true,
+			"detail": "dark paper=#101A17"
+		},
+		{
+			"label": "guided tutorial has six steps with titles",
+			"passed": true,
+			"detail": "steps=6"
+		},
+		{
+			"label": "theme colour conversion matches the hex value",
+			"passed": true,
+			"detail": "rgb=8368233"
+		},
+		{
+			"label": "saved search is stored",
+			"passed": true,
+			"detail": "Saved search Harvesting now stored."
+		},
+		{
+			"label": "duplicate saved search name is rejected",
+			"passed": true,
+			"detail": "A saved search named Harvesting now already exists."
+		},
+		{
+			"label": "saved search list contains the stored search",
+			"passed": true,
+			"detail": "count=1"
+		},
+		{
+			"label": "state filter keeps only matching batches",
+			"passed": true,
+			"detail": "rows=2"
+		},
+		{
+			"label": "text filter matches crop names case-insensitively",
+			"passed": true,
+			"detail": "rows=1"
+		},
+		{
+			"label": "certificate PDF file exists and is non-empty",
+			"passed": true,
+			"detail": "bytes=2505 pages=1"
+		},
+		{
+			"label": "production report PDF file exists and is non-empty",
+			"passed": true,
+			"detail": "bytes=2694 pages=1"
+		},
+		{
 			"label": "Open-Meteo request returns current conditions (network)",
 			"passed": true,
 			"detail": ""
@@ -129,10 +279,10 @@
 			"source": "Open-Meteo",
 			"url": "https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current=temperature_2m,relative_humidity_2m&timezone=UTC",
 			"message": "",
-			"temperatureC": 12.4,
-			"humidityPct": 76,
-			"observedAt": "2026-12-26T10:45",
-			"retrievedAt": "2026-12-26 19:46:26"
+			"temperatureC": 12.5,
+			"humidityPct": 74,
+			"observedAt": "2026-12-26T11:15",
+			"retrievedAt": "2026-12-26 20:27:29"
 		},
 		"taxon": {
 			"success": true,
@@ -142,7 +292,7 @@
 			"usageKey": 7403263,
 			"canonicalName": "Lactuca sativa",
 			"confidence": 99,
-			"retrievedAt": "2026-12-26 19:46:27"
+			"retrievedAt": "2026-12-26 20:27:30"
 		}
 	}
 }

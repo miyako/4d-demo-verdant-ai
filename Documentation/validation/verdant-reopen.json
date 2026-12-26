@@ -1,6 +1,6 @@
 {
-	"passed": 5,
-	"total": 5,
+	"passed": 10,
+	"total": 10,
 	"checks": [
 		{
 			"label": "three harvests persisted",
@@ -8,9 +8,9 @@
 			"detail": "harvests=3"
 		},
 		{
-			"label": "three allocations persisted",
+			"label": "four allocations persisted (including one subscription booking)",
 			"passed": true,
-			"detail": "allocations=3"
+			"detail": "allocations=4"
 		},
 		{
 			"label": "batch states persisted",
@@ -26,6 +26,31 @@
 			"label": "audit trail persisted for every transition",
 			"passed": true,
 			"detail": "audit=10"
+		},
+		{
+			"label": "nutrient uses persisted",
+			"passed": true,
+			"detail": "uses=2"
+		},
+		{
+			"label": "quality checks persisted",
+			"passed": true,
+			"detail": "checks=5"
+		},
+		{
+			"label": "subscriptions persisted",
+			"passed": true,
+			"detail": "subs=3"
+		},
+		{
+			"label": "saved search persisted",
+			"passed": true,
+			"detail": "searches=1"
+		},
+		{
+			"label": "preferences persisted across restart",
+			"passed": true,
+			"detail": "theme=Orchard"
 		}
 	]
 }

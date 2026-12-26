@@ -1,0 +1,151 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 640,
+	"windowMinHeight": 400,
+	"windowMaxWidth": 640,
+	"windowMaxHeight": 400,
+	"width": 640,
+	"height": 400,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "Verdant — Guided tutorial",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"colorScheme": "light",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"rPaper": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 640,
+					"height": 400,
+					"fill": "#F4F7F3",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 0
+				},
+				"rHeader": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 640,
+					"height": 56,
+					"fill": "#0F2A22",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 0
+				},
+				"rStepLabel": {
+					"type": "input",
+					"dataSource": "Form.stepLabel",
+					"dataSourceTypeHint": "text",
+					"left": 24,
+					"top": 14,
+					"width": 592,
+					"height": 26,
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"rTitle": {
+					"type": "input",
+					"dataSource": "Form.stepTitle",
+					"dataSourceTypeHint": "text",
+					"left": 24,
+					"top": 80,
+					"width": 592,
+					"height": 34,
+					"fontSize": 22,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"rBody": {
+					"type": "input",
+					"dataSource": "Form.stepBody",
+					"dataSourceTypeHint": "text",
+					"left": 24,
+					"top": 130,
+					"width": 592,
+					"height": 190,
+					"fontSize": 15,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"multiline": "yes"
+				},
+				"btnTutBack": {
+					"type": "button",
+					"text": "Back",
+					"left": 24,
+					"top": 344,
+					"width": 110,
+					"height": 34,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnTutBack.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnTutNext": {
+					"type": "button",
+					"text": "Next",
+					"left": 380,
+					"top": 344,
+					"width": 110,
+					"height": 34,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnTutNext.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnTutDone": {
+					"type": "button",
+					"text": "Done",
+					"left": 506,
+					"top": 344,
+					"width": 110,
+					"height": 34,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnTutDone.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	]
+}
