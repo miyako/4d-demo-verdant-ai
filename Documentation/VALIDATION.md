@@ -54,13 +54,44 @@ The PDF documents use the built-in writer `VerdantPDF` (4D code only). I tried t
 
 So the PDFs are not produced by the 4D print engine. They are produced by the custom writer, which is verified by the parse checks above.
 
+## GUI captures produced by code (not clicks)
+
+Run with `scripts/gui-verify.sh`, which opens the Verdant project in the 4D 21.3 LTS (100719) GUI with a flag file present. The flag only enables a scripted sequence (`VD_GUIVerifyStep` on the dashboard, `VD_TutorialVerifyStep` on the tutorial). Each state is changed in code and captured on the next timer tick with `screencapture -l` of the 4D window, via `scripts/gui-capture.py`. The flag is removed when the run ends; without it the application starts normally.
+
+No click, key press or System Events call was made in these captures. Every state below was produced by code.
+
+| Capture (`Documentation/validation/gui/`) | State, set in code | Shown in the capture |
+|---|---|---|
+| `dashboard-01-default.png` | window after On Load | default dashboard, all batches |
+| `dashboard-02-batch-selected.png` | `Form.currentBatch` set to the first row | detail line names the batch |
+| `dashboard-03-filter-harvesting.png` | state filter "harvesting" applied (`applyFilter`) | 3 batches shown, status line updated |
+| `dashboard-04-theme-light.png` | saved theme set to Verdant Classic, light | light surfaces |
+| `dashboard-05-theme-dark.png` | saved theme set to Verdant Classic, dark | dark surfaces; byte-identical to 03 because the saved theme was already dark when 03 was taken |
+| `dashboard-06-batch-for-pdf.png` | batch VB-2610-02 picked from the visible rows | selection set in code |
+| `dashboard-07-certificate-pdf-result.png` | certificate PDF action (`pdf("certificate")`) | "PDF written: /PACKAGE/output/certificate-VH-2026-0003.pdf (1 page, 2485 bytes)" |
+| `dashboard-08-report-pdf-result.png` | production report action (`pdf("report")`) | production report message |
+| `dashboard-09-after-tutorial.png` | after the tutorial dialog closed | dashboard unchanged; byte-identical to 08 |
+| `tutorial-01.png` … `tutorial-06.png` | tutorial steps 1 to 6, each set in code | each step title and body, "Step n of 6" |
+
+Two findings from these runs:
+- A programmatic re-filter replaces the batch collection, and the list box then clears its current item. The first PDF capture showed "Select a batch first" for that reason. The verification now picks the batch from the rows already shown, and the PDF action succeeded. The same reset would occur after any filter change, so a selection must be made after the last filter change.
+- Header text objects were drawn with the title colour as their background (light blocks). Fixed by using the header colour as the background; `dashboard-05` and later show the fix.
+
+What these captures do not show: any user click, the Theme, Tutorial and Apply filter buttons pressed by a person, and the list box selection made by a person.
+
 ## GUI check
 
-Not performed beyond one window capture. What was seen:
-- The tutorial window, step 1 of 6, captured by window number after the form fix (`site/public/screens/tutorial-step1.png`). Its label is readable.
-- Nothing else in the dashboard was seen or driven. The dashboard sits behind the modal tutorial, and this environment cannot send clicks or keys to 4D (System Events returned error -1728, accessibility not allowed).
+Not verified by a person. The captures above were taken from the running application, but every state was set in code. The following remain unverified:
+- Clicking a row in the batch list (the detail line from the user's own selection).
+- Pressing Theme, Tutorial, Apply filter, Save search, Next saved search, Advance lifecycle state, Record harvest, Traceability certificate, Outdoor weather, Refresh, Certificate PDF and Production PDF with the mouse or keyboard. The methods behind them were run headlessly (the control table above) and the PDF and theme states were run in code (the captures).
+- Tutorial Next, Back and Done pressed by a person (the captures step through them in code, and Next/Back logic is tested headlessly).
+- Typing into the filter fields.
+- Any state that depends on timing of a real user, such as double-click or long press.
+
+Automation note: System Events control of 4D was not used. An earlier System Events call failed with error -1728 (accessibility not allowed), and no permission was requested or changed.
+
 
 ## Not run
 
 - No compiled standalone application was built or launched.
-- The dashboard window itself has not been opened, clicked or viewed.
+- No user click or key press was made in the 4D app.

@@ -27,3 +27,4 @@ Project/*.journal
 Project/*.match
 Project/*.4DBackup
 /output/
+gui-verify.json

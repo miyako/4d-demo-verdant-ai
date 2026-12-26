@@ -65,12 +65,12 @@
 		{
 			"label": "test batch is created for the dashboard actions",
 			"passed": true,
-			"detail": "Batch VB-DASH-211256 created."
+			"detail": "Batch VB-DASH-211236 created."
 		},
 		{
 			"label": "advance moves the selected batch to germinating",
 			"passed": true,
-			"detail": "Batch VB-DASH-211256 is now germinating."
+			"detail": "Batch VB-DASH-211236 is now germinating."
 		},
 		{
 			"label": "harvest is refused before the batch is harvesting",
@@ -100,7 +100,7 @@
 		{
 			"label": "weather control returns current conditions (network)",
 			"passed": true,
-			"detail": "Open-Meteo  ·  Hackney Wick (outdoor reference)\nObserved  2026-12-26T12:15 UTC\nTemperature  12.6 °C\nHumidity  71 %\nRetrieved  2026-12-26 21:24:50"
+			"detail": "Open-Meteo  ·  Hackney Wick (outdoor reference)\nObserved  2026-12-26T12:30 UTC\nTemperature  12.7 °C\nHumidity  71 %\nRetrieved  2026-12-26 21:40:37"
 		},
 		{
 			"label": "tutorial Back stops at step 1",

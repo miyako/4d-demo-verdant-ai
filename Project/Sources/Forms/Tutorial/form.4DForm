@@ -14,7 +14,8 @@
 	"rightMargin": 0,
 	"bottomMargin": 0,
 	"events": [
-		"onLoad"
+		"onLoad",
+		"onTimer"
 	],
 	"windowTitle": "Verdant — Guided tutorial",
 	"destination": "detailScreen",

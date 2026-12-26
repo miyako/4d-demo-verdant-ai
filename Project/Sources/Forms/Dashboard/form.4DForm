@@ -15,7 +15,8 @@
 	"bottomMargin": 0,
 	"events": [
 		"onLoad",
-		"onUnload"
+		"onUnload",
+		"onTimer"
 	],
 	"windowTitle": "Verdant — Growing operations",
 	"destination": "detailScreen",
