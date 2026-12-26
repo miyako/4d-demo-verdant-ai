@@ -143,10 +143,10 @@ To enable it: set `OPENROUTER_API_KEY` in the environment, make the MCP entry re
 
 | Measure | Value | Basis |
 |---|---|---|
-| Session start | 2026-12-26 10:38:03 UTC | environment clock |
-| Session end | 2026-12-26 11:27:54 UTC | environment clock at last check |
-| Total duration | 49 min 51 s (wall clock, from the first session turn to the last documentation change) | end − start |
-| Tokens spent | Not reliably measured | The session's remaining-budget counter (15,000,000 at start) is not a usable delta: it rose between later turns. Not a billed count |
+| Session start | 2026-12-26 10:37:57 UTC | session creation time, from the session record |
+| Session end | 2026-12-26 12:17:15 UTC | session's last activity, from the session record (final commit `4eb0638` at 12:17 UTC) |
+| Total duration | 1 h 39 min 18 s (wall clock across both rounds, including idle gaps between turns; not active working time) | end − start |
+| Tokens spent | Not measured. No billed total is available in this environment | The budget counter cannot give a usable delta. The only figure is the context window at one reading, 331,824 tokens. That is not total usage. An earlier figure of about 220,000 was an estimate from the counter and should be disregarded |
 
 The per-step log is in [WORKLOG.md](WORKLOG.md).
 
