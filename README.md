@@ -147,7 +147,7 @@ To enable it: set `OPENROUTER_API_KEY` in the environment, make the MCP entry re
 |---|---|---|
 | Session start | 2026-12-26 10:37:57 UTC | session creation time, from the session record |
 | Session end | 2026-12-26 13:54:32 UTC | environment clock at the final publish check (Pages deploy for `ca1a047` succeeded; site returns HTTP 200) |
-| Total duration | 3 h 16 min 35 s (wall clock from session creation to final publish check, including idle gaps between turns; not active working time) | end − start |
+| Total duration | 3 h 20 min 12 s wall clock (10:37:57 to 13:58:09 UTC). Active time 1 h 52 min 20 s for the Verdant session (gaps of up to 10 minutes between transcript messages counted as work; longer gaps counted as idle) | end − start; active time from the session transcript |
 | Tokens spent | Verdant session: 138,946,015 processed (746 input, 698,194 cache-write, 137,829,196 cache-read, 417,879 output); 1,116,819 uncached (input + cache-write + output). Coordinating conversation: 16,480,436 processed, 211,474 uncached. Combined: 155,426,451 processed, 1,328,293 uncached | Summed from the `usage` fields of the session transcripts in `~/.claude/projects/`, one count per assistant message id (365 messages for the Verdant session, 109 for the coordinating conversation). Subagent transcripts: none. Earlier figures from the budget counter were estimates and are superseded |
 
 The per-step log is in [WORKLOG.md](WORKLOG.md).
