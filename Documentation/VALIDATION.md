@@ -57,14 +57,31 @@ Clicked by a person: nothing in this round. Not verified by a person: every butt
 
 Two layout fixes made while reviewing the captures: the forecast note showed over the timeline (now shown only in the forecast view), and list box column totals were wider than the visible area (now 800 points), which clipped the last column.
 
-## Native 4D PDF printing: not achieved
+## Native 4D PDF printing: works
 
-The PDF documents use the built-in writer `VerdantPDF` (4D code only). I tried the 4D print path, which needs the option codes confirmed first:
-- Confirmed from the installed 4D 21.3 resources (`Contents/Resources/en.lproj/4D_ConstantsEN.xlf`): the generic PDF driver name `_4d_pdf_printer`; "Destination option" = 9; "Spooler document name option" = 12; `SET PRINT OPTION` and `Print form` exist.
-- Not confirmed: the value meaning for "Destination option" that writes a PDF file. No local documentation gives it. The encyclopedia cache on this machine is empty.
-- Headless runs: `SET CURRENT PRINTER("_4d_pdf_printer")` works (the current printer becomes `_4D_PDF_PRINTER`), and `OPEN PRINTING JOB` / `CLOSE PRINTING JOB` run. `Print form` returned height 0 and wrote no file for destination values 0 to 4 with the output path set in option 12 and in the destination option. The experiment method and its test form were removed from the project.
+The earlier probe failed for two reasons, both now fixed:
+- Destination: the print-to-file destination is option 3 (`SET PRINT OPTION(Destination option; 3; path)`, as the bundled `print_form_to_file` asset does), not 9.
+- Markers: a detailPrinter form with no `markerHeader` and `markerBody` prints blank pages with no error (4dform/references/printing.md). The `CertificatePrint` form declares `markerHeader: 0` and `markerBody: 842`.
 
-So the PDFs are not produced by the 4D print engine. They are produced by the custom writer, which is verified by the parse checks above.
+`VD_PrintPDF` prints each page of text with `Print form("CertificatePrint"; data; Form detail)` inside one printing job. The certificate and the production report use it; the custom writer is removed.
+
+Checks: acceptance 54/54, reopen 10/10, views 16/16, dashboard 23/23 all pass with the native PDFs. The production report was rendered and read back with `pdfinfo` (1 page) and `pdftotext`, and the text matches the records. Probe output: `Documentation/validation/native-probe.pdf` (2 pages).
+
+Limits: the PDF is text only (one font size, one column); no images or tables with rules.
+
+## Launch path and how captures were made
+
+No project skill in this repository covers launching 4D (the `run` skill's first check found none). The path used:
+- Headless checks: `tool4d --project Project/Verdant.4DProject --data test-data/acceptance.4DD --skip-onstartup --startup-method=<method>`. Methods: `VD_Test`, `VD_Reopen`, `VD_TestViews`, `VD_TestDashboard`, `VD_PrintProbe`.
+- GUI: `scripts/gui-verify.sh` writes a flag file (`gui-verify.json`) at the package root, starts the 4D 21.3 LTS (100719) binary with the project, and waits for it to quit. The flag enables `VD_GUIVerifyStep` (dashboard), `VD_TutorialVerifyStep` and `VD_ViewsVerifyStep`. Each state is set in code and captured with `scripts/gui-capture.py` (window-server lookup, then `screencapture -l`). The sequence ends with `QUIT 4D`, and the flag is removed.
+- The 4dcli bundled startup methods (`project_form_to_image`, `dialog_screenshot`) were not used. They would give static previews or a single capture after On Load; the flag sequence gives runtime captures after each state change.
+- Recommendation: run `/run-skill-generator` on this project so the launch path, the flag mechanism and the capture script are kept as a project skill.
+
+Labels: every GUI capture is a runtime render (`runtime-*.png`). The forecast and layout checks were done on those renders.
+
+## Chart checks (dataviz skill)
+
+The forecast is one series, so it needs no legend. It has one hue, `#2F7D4A`, which the validator passes on the card surface (`validate_palette.js`: lightness, chroma, contrast all pass). The earlier dark green failed the chroma floor. Only the largest week carries a value label; the other values are in the table beside it (`lbForecast`). The table is the table view. One axis, no dual axis. Not built: a hover tooltip (a 4D form has no hover layer here), and the rooms and ledger views are tables rather than charts.
 
 ## GUI captures produced by code (not clicks)
 

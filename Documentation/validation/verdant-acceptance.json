@@ -255,12 +255,12 @@
 		{
 			"label": "certificate PDF file exists and is non-empty",
 			"passed": true,
-			"detail": "bytes=2505 pages=1"
+			"detail": "bytes=18570 pages=1"
 		},
 		{
 			"label": "production report PDF file exists and is non-empty",
 			"passed": true,
-			"detail": "bytes=2694 pages=1"
+			"detail": "bytes=15017 pages=1"
 		},
 		{
 			"label": "Open-Meteo request returns current conditions (network)",
@@ -279,10 +279,10 @@
 			"source": "Open-Meteo",
 			"url": "https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current=temperature_2m,relative_humidity_2m&timezone=UTC",
 			"message": "",
-			"temperatureC": 12.7,
-			"humidityPct": 71,
-			"observedAt": "2026-12-26T12:30",
-			"retrievedAt": "2026-12-26 21:43:21"
+			"temperatureC": 12.8,
+			"humidityPct": 70,
+			"observedAt": "2026-12-26T13:00",
+			"retrievedAt": "2026-12-26 22:03:11"
 		},
 		"taxon": {
 			"success": true,
@@ -292,7 +292,7 @@
 			"usageKey": 7403263,
 			"canonicalName": "Lactuca sativa",
 			"confidence": 99,
-			"retrievedAt": "2026-12-26 21:43:22"
+			"retrievedAt": "2026-12-26 22:03:12"
 		}
 	}
 }

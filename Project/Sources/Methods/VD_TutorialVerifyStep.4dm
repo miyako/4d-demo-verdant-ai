@@ -6,7 +6,7 @@ var $cfg : Object:=VD_GUIConfig()
 var $step : Integer:=Num(Form.guiStep)
 
 If (Length(String(Form.pending))>0)
-	VD_GUICapture($cfg; String(Form.pending); "Guided tutorial")
+	VD_GUICapture($cfg; "runtime-"+String(Form.pending); "Guided tutorial")
 	Form.pending:=""
 End if
 

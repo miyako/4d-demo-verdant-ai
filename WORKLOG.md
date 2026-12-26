@@ -67,3 +67,17 @@ Commits this round: f752013 (operations views), f71b83f (captures and validation
 
 Tokens: no measurement available in this environment.
 
+### Round 4 time log (UTC clock readings)
+
+| Time (UTC) | Checkpoint |
+|---|---|
+| 12:59:18 | Previous round end (last headless run) |
+| 13:04:25 | Skills read (dataviz, run, 4dcli, 4dform printing rule); no project skill for launching 4D |
+| 13:05 | Native print probe with markers and destination 3: 2 pages, text readable |
+| 13:0x | Native PDF routed through the reports; full headless suite passes; forecast colour validated |
+| 13:07:45 | Round end: evidence copied, site rebuilt on runtime captures, validation and log updated |
+
+Commits: 79c8931 (native print, forecast validation). This round's docs commit follows.
+
+Tokens: no measurement available in this environment.
+

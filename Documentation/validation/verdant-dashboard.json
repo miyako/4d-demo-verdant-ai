@@ -65,12 +65,12 @@
 		{
 			"label": "test batch is created for the dashboard actions",
 			"passed": true,
-			"detail": "Batch VB-DASH-211246 created."
+			"detail": "Batch VB-DASH-221274 created."
 		},
 		{
 			"label": "advance moves the selected batch to germinating",
 			"passed": true,
-			"detail": "Batch VB-DASH-211246 is now germinating."
+			"detail": "Batch VB-DASH-221274 is now germinating."
 		},
 		{
 			"label": "harvest is refused before the batch is harvesting",
@@ -90,17 +90,17 @@
 		{
 			"label": "certificate PDF action writes a PDF file",
 			"passed": true,
-			"detail": "PDF written: /PACKAGE/output/certificate-VH-2026-0004.pdf  (1 page(s), 2132 bytes)"
+			"detail": "PDF written: /PACKAGE/output/certificate-VH-2026-0004.pdf  (1 page(s), 17562 bytes)"
 		},
 		{
 			"label": "production report PDF action writes a PDF file",
 			"passed": true,
-			"detail": "PDF written: /PACKAGE/output/production-report.pdf  (1 page(s), 3034 bytes)"
+			"detail": "PDF written: /PACKAGE/output/production-report.pdf  (1 page(s), 15218 bytes)"
 		},
 		{
 			"label": "weather control returns current conditions (network)",
 			"passed": true,
-			"detail": "Open-Meteo  ·  Hackney Wick (outdoor reference)\nObserved  2026-12-26T12:30 UTC\nTemperature  12.7 °C\nHumidity  71 %\nRetrieved  2026-12-26 21:43:39"
+			"detail": "Open-Meteo  ·  Hackney Wick (outdoor reference)\nObserved  2026-12-26T13:00 UTC\nTemperature  12.8 °C\nHumidity  70 %\nRetrieved  2026-12-26 22:03:23"
 		},
 		{
 			"label": "tutorial Back stops at step 1",

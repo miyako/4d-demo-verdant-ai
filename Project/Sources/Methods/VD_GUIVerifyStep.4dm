@@ -11,7 +11,7 @@ var $row : Object
 var $found : Object
 
 If (Length(String(Form.pending))>0)
-	VD_GUICapture($cfg; String(Form.pending); "Growing operations")
+	VD_GUICapture($cfg; "runtime-"+String(Form.pending); "Growing operations")
 	Form.pending:=""
 End if
 
