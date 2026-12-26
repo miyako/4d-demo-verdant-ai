@@ -8,7 +8,7 @@ Each gate is graded pass, fail or not tested. Headless evidence is a tool4d run 
 
 | Gate | Result | Evidence |
 |---|---|---|
-| Clean first launch: fresh data file, seed runs, dashboard opens | Partly: the seed on a fresh file passes; the GUI first launch with the normal startup path is **not tested** (the GUI runs used the existing `Project/Data` file, and the normal path shows the tutorial, which the capture run does not exercise) | `verdant-acceptance.json` ("seed creates three growing rooms…"); `runtime-tutorial-01` from the round 2 normal start |
+| Clean first launch: fresh data file, normal startup, first window shown | Pass (runtime). The first window is the tutorial, step 1 of 6, on the normal start (the dashboard opens behind it when the tutorial closes). | `Documentation/validation/gui/runtime-gui-first-launch.png`, captured by window number from PID 17570 (`--data` set to a new file, `test-data/first-launch-135148.4DD`). The seed on a fresh file is covered by `verdant-acceptance.json`. |
 | Second launch, no duplicate seed | Pass | `verdant-acceptance.json` ("second seed does not duplicate data"); `verdant-views.json` (4 batches listed once each in `runtime-views-02-timeline.png`) |
 | Positive scenario (sample lot, roast-to-harvest-to-allocation, forecast, certificate) | Pass | `verdant-acceptance.json` 54/54 |
 | Invalid input rejected, no record changed | Pass | `verdant-invalid.json` 46/46 (every service: batches, harvests, allocations, nutrients, quality, subscriptions, preferences, saved searches, certificate, PDF, external API, filter) |
@@ -20,9 +20,11 @@ Each gate is graded pass, fail or not tested. Headless evidence is a tool4d run 
 | Report (production PDF) | Pass: native print, read back as text | `production-report.pdf` (1 page), `pdftotext` output matches the records |
 | Runtime capture of the default first window | Pass: the dashboard default state | `runtime-dashboard-01-default.png` (captured by the flag sequence, not by a normal first start) |
 
-Not tested: a GUI first launch on a brand-new data file through the normal startup path, and any click by a person or by automation (see the GUI section).
+Not tested: any click by a person or by automation (see the GUI section).
 
-Failures found and fixed in this pass: one (see WORKLOG, round 5): advancing a closed batch wrote an empty state. Fixed and covered by `verdant-invalid.json`.
+Failures found and fixed in this pass (see WORKLOG, round 5):
+- Advancing a closed batch wrote an empty state. Fixed; covered by `verdant-invalid.json`.
+- **First launch on a new data file raised a type error** (`VerdantPreferences.startIndex`, a Null tutorial step on a new preferences record). Found by the fresh-data first launch: the first window was a 4D syntax-error dialog (`Documentation/validation/gui/runtime-gui-first-launch-before-fix-syntax-error.png`, PID 17262, stopped by PID after the modal error ignored TERM). Fixed by setting the step on creation and converting it to an integer; the fixed launch shows the tutorial (PID 17570, stopped by PID).
 
 ## Gates
 

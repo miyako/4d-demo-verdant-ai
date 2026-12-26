@@ -12,6 +12,7 @@ Function current() : cs.AppPreferencesEntity
 			$prefs.appearance:="light"
 			$prefs.defaultRegion:="Hackney Wick"
 			$prefs.tutorialDone:=0
+			$prefs.tutorialStep:=0
 			$prefs.accentHex:="#7FB069"
 			$prefs.save()
 			VALIDATE TRANSACTION
@@ -69,7 +70,7 @@ Function setTutorialStep($index : Integer) : Object
 	return {success: True; step: $index}
 
 Function tutorialStep() : Integer
-	return This.current().tutorialStep
+	return Num(This.current().tutorialStep)
 
 // Replay always starts at the first step. Resume continues from the saved step
 // while the tutorial is unfinished; a finished tutorial starts at the first step.
@@ -81,5 +82,5 @@ Function startIndex($replay : Boolean) : Integer
 	If ($prefs.tutorialDone=1)
 		return 0
 	End if
-	return $prefs.tutorialStep
+	return Num($prefs.tutorialStep)
 
