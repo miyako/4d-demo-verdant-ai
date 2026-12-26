@@ -264,29 +264,14 @@
 			</field_ref>
 		</related_field>
 	</relation>
-	<index kind="regular" unique_keys="true" uuid="545C17727A1842AA9431E4651BA720D0" type="7">
-		<field_ref uuid="21F0B1E86C944189BF2154682B45DA10" name="ID">
-			<table_ref uuid="4516F6F136E5426496C9430482B18011" name="GrowingRooms"/>
+	<index kind="regular" uuid="005D67BBAC694246956FA4CE0BBE38BC" type="3">
+		<field_ref uuid="9F01B35AB40E43EBBBFD02F6C99A839C" name="batchID">
+			<table_ref uuid="6E05976E78FE4B69B513A8A0BEEA5637" name="NutrientUses"/>
 		</field_ref>
 	</index>
-	<index kind="regular" unique_keys="true" uuid="9D9B909583994A6E889F1C85498951E3" type="7">
-		<field_ref uuid="69512FC96C584F14A77E8173AB8240F1" name="ID">
-			<table_ref uuid="3EA54972500F440183EFC1E1DA9EA51B" name="CropVarieties"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="4D797F5DDDDD423887521085ACB1AF99" type="7">
-		<field_ref uuid="7A5C0D206A774185897FD5F897EF2F54" name="ID">
-			<table_ref uuid="E8053F873A454FEDBBD9D47613D03A4C" name="PlantingBatches"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="7C948AC14AF6477DA6D126AA29ADCCF6" type="7">
-		<field_ref uuid="510E98480D964BE9A523E9145287539B" name="ID">
-			<table_ref uuid="0B52057695EA4728AEDA38EC16E31318" name="StateChanges"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="6BB099753B48450992450D65D9F4AC20" type="7">
-		<field_ref uuid="C40806D76E0D4A068C63A5F14D74EEC8" name="ID">
-			<table_ref uuid="7B77FE8CD44C4734A5EF289A558BD3F2" name="EnvReadings"/>
+	<index kind="regular" uuid="0C96D2DF161640799FCC6B8C0FE81330" type="3">
+		<field_ref uuid="C7E7D2FE124B4FE8ACCD8B49A590119B" name="varietyID">
+			<table_ref uuid="F59700CAD3874461B79D17F3FF81E8E4" name="Subscriptions"/>
 		</field_ref>
 	</index>
 	<index kind="regular" unique_keys="true" uuid="180F23B09CD240A7A17921DCFE89840E" type="7">
@@ -294,29 +279,14 @@
 			<table_ref uuid="2EB06489AC7742DEA7C4718B61CBF26E" name="Harvests"/>
 		</field_ref>
 	</index>
-	<index kind="regular" unique_keys="true" uuid="F46508C124A94884B0075FDA124B1BA0" type="7">
-		<field_ref uuid="D4AF028A03DE42E6A90EAAA000D76F93" name="ID">
-			<table_ref uuid="D83DF9D8FCF14F6485FF1474F235C09D" name="Allocations"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="45A80A2B0B67430291210353F99B1905" type="7">
-		<field_ref uuid="7BCBA4179DE74F59BFE062DB2232D5F2" name="ID">
-			<table_ref uuid="3560CF0F212E4709B5AE3B59203E5A64" name="NutrientItems"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="CB9823FA57344F20892F5643B15826AE" type="7">
-		<field_ref uuid="07A1CBC0AD9F4B0C8C9F5A32ED9FFD5E" name="ID">
-			<table_ref uuid="6E05976E78FE4B69B513A8A0BEEA5637" name="NutrientUses"/>
-		</field_ref>
-	</index>
 	<index kind="regular" unique_keys="true" uuid="32197E15EED547E380D7A1872A8949F4" type="7">
 		<field_ref uuid="0A10AD2B95BD41EE828DC0A16245F8CD" name="ID">
 			<table_ref uuid="C2C5AD51FD5F422998C1D7738778FB9A" name="QualityChecks"/>
 		</field_ref>
 	</index>
-	<index kind="regular" unique_keys="true" uuid="8420FF9B7DFF4C5DB8646AB357F94FCB" type="7">
-		<field_ref uuid="2D7DD6CE4B5843B7A670B7DAE077F4D1" name="ID">
-			<table_ref uuid="F59700CAD3874461B79D17F3FF81E8E4" name="Subscriptions"/>
+	<index kind="regular" uuid="34826DB1CF5C4389B7EFBE2974D1518C" type="3">
+		<field_ref uuid="B3EF7723E9684AA9AD0D71AAE01BB2C2" name="subscriptionID">
+			<table_ref uuid="D83DF9D8FCF14F6485FF1474F235C09D" name="Allocations"/>
 		</field_ref>
 	</index>
 	<index kind="regular" unique_keys="true" uuid="3E495313D8B845CFB66B18715C97E75B" type="7">
@@ -324,14 +294,9 @@
 			<table_ref uuid="0CDCAAA2FA2649E9A637A511B77430A3" name="AppPreferences"/>
 		</field_ref>
 	</index>
-	<index kind="regular" unique_keys="true" uuid="752FBBFBEF7245BFB9F66D74C66D07AA" type="7">
-		<field_ref uuid="C7881493E0DF4ABA9CA5325F85EE9E26" name="ID">
-			<table_ref uuid="29A940C3743C4033BA90E073BB26353D" name="SavedSearches"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="C9B1BD25AE8649C7A40D5E3B75B7B054" type="1">
-		<field_ref uuid="DE49CA1EE235433B815D37F62531390F" name="roomCode">
-			<table_ref uuid="4516F6F136E5426496C9430482B18011" name="GrowingRooms"/>
+	<index kind="regular" uuid="40609D7BE1E8425194435690ACC698D2" type="3">
+		<field_ref uuid="3AEAC792C268420C921B43ACEB2CEB63" name="roomID">
+			<table_ref uuid="7B77FE8CD44C4734A5EF289A558BD3F2" name="EnvReadings"/>
 		</field_ref>
 	</index>
 	<index kind="regular" unique_keys="true" uuid="407AACCDE2484F639D9C35162B739EEB" type="1">
@@ -339,14 +304,9 @@
 			<table_ref uuid="3EA54972500F440183EFC1E1DA9EA51B" name="CropVarieties"/>
 		</field_ref>
 	</index>
-	<index kind="regular" unique_keys="true" uuid="FD4B66023A1D4DB0A236E2D70E0033E0" type="1">
-		<field_ref uuid="B3B93BB8A6494233A829BCDAAD410D5B" name="batchCode">
-			<table_ref uuid="E8053F873A454FEDBBD9D47613D03A4C" name="PlantingBatches"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="4C950C2110F1428EA0292E30002D0F25" type="1">
-		<field_ref uuid="F0B25FF9323B4BEFB6D0AADF82D977C1" name="lotCode">
-			<table_ref uuid="2EB06489AC7742DEA7C4718B61CBF26E" name="Harvests"/>
+	<index kind="regular" unique_keys="true" uuid="45A80A2B0B67430291210353F99B1905" type="7">
+		<field_ref uuid="7BCBA4179DE74F59BFE062DB2232D5F2" name="ID">
+			<table_ref uuid="3560CF0F212E4709B5AE3B59203E5A64" name="NutrientItems"/>
 		</field_ref>
 	</index>
 	<index kind="regular" unique_keys="true" uuid="49F06BD651724F19B24E856EB40962EE" type="1">
@@ -354,19 +314,89 @@
 			<table_ref uuid="3560CF0F212E4709B5AE3B59203E5A64" name="NutrientItems"/>
 		</field_ref>
 	</index>
-	<index kind="regular" unique_keys="true" uuid="7556BD3BFE8E448886B58DABA04AC897" type="1">
-		<field_ref uuid="E58159F4AF004748B32F60AF78B17E98" name="subCode">
-			<table_ref uuid="F59700CAD3874461B79D17F3FF81E8E4" name="Subscriptions"/>
-		</field_ref>
-	</index>
 	<index kind="regular" unique_keys="true" uuid="4AD92E64FAEC42EEAFCD8335C1181C1E" type="1">
 		<field_ref uuid="ED8A69C1198246B498A9DDBA296392D0" name="searchName">
 			<table_ref uuid="29A940C3743C4033BA90E073BB26353D" name="SavedSearches"/>
 		</field_ref>
 	</index>
+	<index kind="regular" unique_keys="true" uuid="4C950C2110F1428EA0292E30002D0F25" type="1">
+		<field_ref uuid="F0B25FF9323B4BEFB6D0AADF82D977C1" name="lotCode">
+			<table_ref uuid="2EB06489AC7742DEA7C4718B61CBF26E" name="Harvests"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="4D797F5DDDDD423887521085ACB1AF99" type="7">
+		<field_ref uuid="7A5C0D206A774185897FD5F897EF2F54" name="ID">
+			<table_ref uuid="E8053F873A454FEDBBD9D47613D03A4C" name="PlantingBatches"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="545C17727A1842AA9431E4651BA720D0" type="7">
+		<field_ref uuid="21F0B1E86C944189BF2154682B45DA10" name="ID">
+			<table_ref uuid="4516F6F136E5426496C9430482B18011" name="GrowingRooms"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="566F7D18FB7A457B8044BCCEDD7C64B4" type="3">
+		<field_ref uuid="4F4429C9A61B472DB77DE13A75681511" name="nutrientID">
+			<table_ref uuid="6E05976E78FE4B69B513A8A0BEEA5637" name="NutrientUses"/>
+		</field_ref>
+	</index>
 	<index kind="regular" uuid="59E398DAA605440EAEF36E411A727197" type="3">
 		<field_ref uuid="82CB43B600D04663951C8B1F8D94CB73" name="varietyID">
 			<table_ref uuid="E8053F873A454FEDBBD9D47613D03A4C" name="PlantingBatches"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="6BB099753B48450992450D65D9F4AC20" type="7">
+		<field_ref uuid="C40806D76E0D4A068C63A5F14D74EEC8" name="ID">
+			<table_ref uuid="7B77FE8CD44C4734A5EF289A558BD3F2" name="EnvReadings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="72AFE168D3B84F7EA6B6F2FEF13BF03A" type="3">
+		<field_ref uuid="98AF7AC61D6B4285813167F3021B72D7" name="batchID">
+			<table_ref uuid="C2C5AD51FD5F422998C1D7738778FB9A" name="QualityChecks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="752FBBFBEF7245BFB9F66D74C66D07AA" type="7">
+		<field_ref uuid="C7881493E0DF4ABA9CA5325F85EE9E26" name="ID">
+			<table_ref uuid="29A940C3743C4033BA90E073BB26353D" name="SavedSearches"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="7556BD3BFE8E448886B58DABA04AC897" type="1">
+		<field_ref uuid="E58159F4AF004748B32F60AF78B17E98" name="subCode">
+			<table_ref uuid="F59700CAD3874461B79D17F3FF81E8E4" name="Subscriptions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="7C948AC14AF6477DA6D126AA29ADCCF6" type="7">
+		<field_ref uuid="510E98480D964BE9A523E9145287539B" name="ID">
+			<table_ref uuid="0B52057695EA4728AEDA38EC16E31318" name="StateChanges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="8420FF9B7DFF4C5DB8646AB357F94FCB" type="7">
+		<field_ref uuid="2D7DD6CE4B5843B7A670B7DAE077F4D1" name="ID">
+			<table_ref uuid="F59700CAD3874461B79D17F3FF81E8E4" name="Subscriptions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="9D9B909583994A6E889F1C85498951E3" type="7">
+		<field_ref uuid="69512FC96C584F14A77E8173AB8240F1" name="ID">
+			<table_ref uuid="3EA54972500F440183EFC1E1DA9EA51B" name="CropVarieties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="A321C4A16A5F4333998D09EA4A965872" type="3">
+		<field_ref uuid="15CBEB21D44C4218A930E98217889B66" name="batchID">
+			<table_ref uuid="2EB06489AC7742DEA7C4718B61CBF26E" name="Harvests"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C9B1BD25AE8649C7A40D5E3B75B7B054" type="1">
+		<field_ref uuid="DE49CA1EE235433B815D37F62531390F" name="roomCode">
+			<table_ref uuid="4516F6F136E5426496C9430482B18011" name="GrowingRooms"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="CB9823FA57344F20892F5643B15826AE" type="7">
+		<field_ref uuid="07A1CBC0AD9F4B0C8C9F5A32ED9FFD5E" name="ID">
+			<table_ref uuid="6E05976E78FE4B69B513A8A0BEEA5637" name="NutrientUses"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="D389DEC4CC004A07ABA3E367CE2B2C43" type="3">
+		<field_ref uuid="F2374707647C4B4E9917DD2E6BD0072C" name="harvestID">
+			<table_ref uuid="D83DF9D8FCF14F6485FF1474F235C09D" name="Allocations"/>
 		</field_ref>
 	</index>
 	<index kind="regular" uuid="E3CDA422737A4962BD6E69AAAEEF1B57" type="3">
@@ -379,44 +409,14 @@
 			<table_ref uuid="0B52057695EA4728AEDA38EC16E31318" name="StateChanges"/>
 		</field_ref>
 	</index>
-	<index kind="regular" uuid="40609D7BE1E8425194435690ACC698D2" type="3">
-		<field_ref uuid="3AEAC792C268420C921B43ACEB2CEB63" name="roomID">
-			<table_ref uuid="7B77FE8CD44C4734A5EF289A558BD3F2" name="EnvReadings"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="A321C4A16A5F4333998D09EA4A965872" type="3">
-		<field_ref uuid="15CBEB21D44C4218A930E98217889B66" name="batchID">
-			<table_ref uuid="2EB06489AC7742DEA7C4718B61CBF26E" name="Harvests"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="D389DEC4CC004A07ABA3E367CE2B2C43" type="3">
-		<field_ref uuid="F2374707647C4B4E9917DD2E6BD0072C" name="harvestID">
+	<index kind="regular" unique_keys="true" uuid="F46508C124A94884B0075FDA124B1BA0" type="7">
+		<field_ref uuid="D4AF028A03DE42E6A90EAAA000D76F93" name="ID">
 			<table_ref uuid="D83DF9D8FCF14F6485FF1474F235C09D" name="Allocations"/>
 		</field_ref>
 	</index>
-	<index kind="regular" uuid="005D67BBAC694246956FA4CE0BBE38BC" type="3">
-		<field_ref uuid="9F01B35AB40E43EBBBFD02F6C99A839C" name="batchID">
-			<table_ref uuid="6E05976E78FE4B69B513A8A0BEEA5637" name="NutrientUses"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="566F7D18FB7A457B8044BCCEDD7C64B4" type="3">
-		<field_ref uuid="4F4429C9A61B472DB77DE13A75681511" name="nutrientID">
-			<table_ref uuid="6E05976E78FE4B69B513A8A0BEEA5637" name="NutrientUses"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="72AFE168D3B84F7EA6B6F2FEF13BF03A" type="3">
-		<field_ref uuid="98AF7AC61D6B4285813167F3021B72D7" name="batchID">
-			<table_ref uuid="C2C5AD51FD5F422998C1D7738778FB9A" name="QualityChecks"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="0C96D2DF161640799FCC6B8C0FE81330" type="3">
-		<field_ref uuid="C7E7D2FE124B4FE8ACCD8B49A590119B" name="varietyID">
-			<table_ref uuid="F59700CAD3874461B79D17F3FF81E8E4" name="Subscriptions"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="34826DB1CF5C4389B7EFBE2974D1518C" type="3">
-		<field_ref uuid="B3EF7723E9684AA9AD0D71AAE01BB2C2" name="subscriptionID">
-			<table_ref uuid="D83DF9D8FCF14F6485FF1474F235C09D" name="Allocations"/>
+	<index kind="regular" unique_keys="true" uuid="FD4B66023A1D4DB0A236E2D70E0033E0" type="1">
+		<field_ref uuid="B3B93BB8A6494233A829BCDAAD410D5B" name="batchCode">
+			<table_ref uuid="E8053F873A454FEDBBD9D47613D03A4C" name="PlantingBatches"/>
 		</field_ref>
 	</index>
 	<base_extra>

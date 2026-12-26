@@ -14,8 +14,6 @@ Function certificatePDF($harvestID : Integer; $path : Text) : Object
 		return {success: False; path: $path; bytes: 0; pages: 0; message: $built.message}
 	End if
 
-	$lines.push("Verdant - traceability certificate")
-	$lines.push("")
 	For each ($line; Split string($built.text; Char(10); sk ignore empty strings))
 		$lines.push($line)
 	End for each

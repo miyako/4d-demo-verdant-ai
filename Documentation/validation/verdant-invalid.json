@@ -195,7 +195,7 @@
 		{
 			"label": "saved search: duplicate name refused",
 			"passed": true,
-			"detail": "A saved search named Dup-221271 already exists."
+			"detail": "A saved search named Dup-221296 already exists."
 		},
 		{
 			"label": "certificate: unknown lot refused",
