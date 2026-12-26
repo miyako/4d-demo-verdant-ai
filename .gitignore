@@ -20,3 +20,9 @@ site/.astro/
 DerivedData/
 Project/DerivedData/
 Project/userPreferences.*/
+Project/Data/
+Project/*.4DD
+Project/*.4DIndx
+Project/*.journal
+Project/*.match
+Project/*.4DBackup
