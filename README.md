@@ -146,8 +146,8 @@ To enable it: set `OPENROUTER_API_KEY` in the environment, make the MCP entry re
 | Measure | Value | Basis |
 |---|---|---|
 | Session start | 2026-12-26 10:37:57 UTC | session creation time, from the session record |
-| Session end | 2026-12-26 13:29:48 UTC | environment clock at the final publish check (Pages deploy succeeded; site and brochure return HTTP 200) |
-| Total duration | 2 h 51 min 51 s (wall clock from session creation to final publish check, including idle gaps between turns; not active working time) | end − start |
+| Session end | 2026-12-26 13:54:32 UTC | environment clock at the final publish check (Pages deploy for `ca1a047` succeeded; site returns HTTP 200) |
+| Total duration | 3 h 16 min 35 s (wall clock from session creation to final publish check, including idle gaps between turns; not active working time) | end − start |
 | Tokens spent | Not measured. No billed total is available in this environment | The budget counter cannot give a usable delta. The only figure is the context window at one reading, 331,824 tokens. That is not total usage. An earlier figure of about 220,000 was an estimate from the counter and should be disregarded |
 
 The per-step log is in [WORKLOG.md](WORKLOG.md).
