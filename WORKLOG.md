@@ -99,7 +99,7 @@ Tokens: no measurement available in this environment.
 
 | Time (UTC) | Checkpoint |
 |---|---|
-| 22:50 (local 13:50) | First GUI launch on a new data file (PID 17262): the first window was a syntax-error dialog |
+| 13:50 (22:50 local) | First GUI launch on a new data file (PID 17262): the first window was a syntax-error dialog |
 | 13:52:58 | Fix verified headless; second fresh launch (PID 17570) shows the tutorial step 1 of 6; both processes stopped by PID |
 
 - **New bug:** on a new data file the preferences record had no tutorial step, so `VerdantPreferences.startIndex` returned Null where an integer was expected. Fixed (step set on creation; reads converted to integer).
