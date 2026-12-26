@@ -47,3 +47,8 @@ What was added:
 - Wall-clock across both rounds: about 50 min 34 s, from 10:37:57 to 11:28:31 UTC.
 - End of the screenshot and timing round: 2026-12-26T12:13:14Z UTC (the environment clock at the final documentation change).
 - Tokens: no billed total is available in this environment. The budget counter cannot give one. The only figure is the current context window size: 331,824 tokens used. No total is estimated.
+
+## Round 3 (app-first direction)
+
+- Start: 2026-12-26 12:25:28 UTC (environment clock, read by the coordinating session before dispatching the work).
+- Tokens: no measurement available in this environment.
