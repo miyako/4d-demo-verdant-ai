@@ -45,6 +45,18 @@ Every dashboard control's behaviour lives in `VerdantDashboard` and is called wi
 
 Colours: `OBJECT SET RGB COLORS` is called with the token values, and the token values are tested. The on-screen appearance was not checked beyond the captured tutorial window (light theme).
 
+## Round 3: operations views (GUI captures)
+
+Views added to the product: growing rooms, lifecycle timeline, harvest forecast (bars), production ledger, allocations, nutrients and quality checks, subscriptions. They are opened from the dashboard's "Operations views" button. The data behind them is `VerdantViews` (headless check `VD_TestViews`: 16/16).
+
+Captures: `Documentation/validation/gui/views-01-rooms.png` … `views-07-subscriptions.png` and `dashboard-10-after-views.png`. Each state was produced by code, not by a click: the scripted sequence (`VD_ViewsVerifyStep`, reached from `VD_GUIVerifyStep` step 10) shows each view and captures the window. The earlier captures of the dashboard and tutorial were re-taken in the same run.
+
+Automation attempt: System Events was asked to read the 4D window (to click through the views). It returned error -1719: "osascriptには補助アクセスは許可されません" (assistive access is not allowed for osascript). No click was attempted, no permission was requested or changed. So no capture in this round was clicked by automation.
+
+Clicked by a person: nothing in this round. Not verified by a person: every button (nav column, dashboard "Operations views", Close), list box row selection, scrolling, and any state that depends on a user action.
+
+Two layout fixes made while reviewing the captures: the forecast note showed over the timeline (now shown only in the forecast view), and list box column totals were wider than the visible area (now 800 points), which clipped the last column.
+
 ## Native 4D PDF printing: not achieved
 
 The PDF documents use the built-in writer `VerdantPDF` (4D code only). I tried the 4D print path, which needs the option codes confirmed first:

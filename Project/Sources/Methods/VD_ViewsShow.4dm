@@ -6,6 +6,7 @@ var $i : Integer
 var $all : Collection:=New collection("lbRooms"; "lbTimeline"; "lbLedger"; "lbAllocations"; "lbNutrients"; "lbChecks"; "lbSubs"; "lbForecast")
 
 Form.activeView:=$view
+OBJECT SET VISIBLE(*; "rChartNote"; $view="forecast")
 
 For each ($name; $all)
 	OBJECT SET VISIBLE(*; $name; False)

@@ -14,7 +14,8 @@
 	"rightMargin": 0,
 	"bottomMargin": 0,
 	"events": [
-		"onLoad"
+		"onLoad",
+		"onTimer"
 	],
 	"windowTitle": "Verdant — Operations views",
 	"destination": "detailScreen",
@@ -272,7 +273,7 @@
 						{
 							"name": "roomName",
 							"dataSource": "This.roomName",
-							"width": 170,
+							"width": 140,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -285,7 +286,7 @@
 						{
 							"name": "site",
 							"dataSource": "This.site",
-							"width": 120,
+							"width": 110,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -363,7 +364,7 @@
 						{
 							"name": "co2ppm",
 							"dataSource": "This.co2ppm",
-							"width": 70,
+							"width": 90,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -406,7 +407,7 @@
 						{
 							"name": "crop",
 							"dataSource": "This.crop",
-							"width": 180,
+							"width": 160,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -419,7 +420,7 @@
 						{
 							"name": "room",
 							"dataSource": "This.room",
-							"width": 80,
+							"width": 70,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -458,7 +459,7 @@
 						{
 							"name": "stage1",
 							"dataSource": "This.stage1",
-							"width": 42,
+							"width": 44,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -471,7 +472,7 @@
 						{
 							"name": "stage2",
 							"dataSource": "This.stage2",
-							"width": 42,
+							"width": 44,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -484,7 +485,7 @@
 						{
 							"name": "stage3",
 							"dataSource": "This.stage3",
-							"width": 42,
+							"width": 44,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -497,7 +498,7 @@
 						{
 							"name": "stage4",
 							"dataSource": "This.stage4",
-							"width": 42,
+							"width": 44,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -510,7 +511,7 @@
 						{
 							"name": "stage5",
 							"dataSource": "This.stage5",
-							"width": 42,
+							"width": 44,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -566,7 +567,7 @@
 						{
 							"name": "crop",
 							"dataSource": "This.crop",
-							"width": 150,
+							"width": 130,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -700,7 +701,7 @@
 						{
 							"name": "customer",
 							"dataSource": "This.customer",
-							"width": 300,
+							"width": 280,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -769,7 +770,7 @@
 						{
 							"name": "itemName",
 							"dataSource": "This.itemName",
-							"width": 300,
+							"width": 280,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -877,7 +878,7 @@
 						{
 							"name": "checkType",
 							"dataSource": "This.checkType",
-							"width": 170,
+							"width": 150,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -972,7 +973,7 @@
 						{
 							"name": "customer",
 							"dataSource": "This.customer",
-							"width": 240,
+							"width": 220,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",
@@ -1067,7 +1068,7 @@
 						{
 							"name": "variety",
 							"dataSource": "This.variety",
-							"width": 180,
+							"width": 160,
 							"minWidth": 40,
 							"truncateMode": "none",
 							"verticalAlign": "middle",

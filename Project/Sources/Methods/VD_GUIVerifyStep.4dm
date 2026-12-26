@@ -70,6 +70,12 @@ Case of
 		SET TIMER(120)
 		Form.pending:="dashboard-09-after-tutorial"
 
+	: ($step=10)
+		SET TIMER(0)
+		VD_DashboardViews()
+		SET TIMER(120)
+		Form.pending:="dashboard-10-after-views"
+
 	Else
 		SET TIMER(0)
 		CANCEL
