@@ -43,6 +43,16 @@ const stageIndex = (state: string) => lifecycle.indexOf(state as (typeof lifecyc
     </section>
 
     <section>
+      <p class="eyebrow">In the app</p>
+      <h2>A real screenshot of the 4D application</h2>
+      <p style="max-width:66ch">Captured from the running 4D 21.3 project: the guided tutorial that opens on a new data file, step 1 of 6. The dashboard itself sits behind this dialog and was not captured, because the environment could not click through the dialog.</p>
+      <figure style="margin:0">
+        <img src={`${base}screens/tutorial-step1.png`} width="1280" height="856" loading="lazy" style="width:100%;height:auto;border-radius:12px;box-shadow:0 12px 30px rgba(15,42,34,.18);border:1px solid var(--line)" alt="Screenshot of the Verdant guided tutorial window in the 4D application, step 1 of 6, titled Open batches, with Back, Next and Done buttons." />
+        <figcaption style="font-size:14px;color:#5B7A6A;margin-top:8px">Verdant guided tutorial, step 1 of 6, running in the 4D 21.3 LTS application (macOS screen capture of the window).</figcaption>
+      </figure>
+    </section>
+
+    <section>
       <p class="eyebrow">Growing rooms</p>
       <h2>Visualisation of the rooms and their latest readings</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">

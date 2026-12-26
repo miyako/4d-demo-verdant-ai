@@ -39,3 +39,11 @@ What was added:
 - Second round: `VD_Test` declared `$basil` with an initialiser before the seed ran, so it was Null and one check passed for the wrong reason. Fixed by assigning after the seed.
 - Second round: PDF page references were written as `0 0 R` for one page case; fixed by computing references into local variables.
 - Second round: hex colour conversion used `Num("0x..")`, which returned a wrong value; replaced with a manual hex parser.
+
+## Completion
+
+- Session created: 2026-12-26 10:37:57 UTC (figure supplied by the coordinating session). This log's own first reading was 10:38:03 UTC; the 6-second difference is not resolved.
+- Last activity before the screenshot round: 2026-12-26 11:28:31 UTC (supplied by the coordinating session).
+- Wall-clock across both rounds: about 50 min 34 s, from 10:37:57 to 11:28:31 UTC.
+- End of the screenshot and timing round: 2026-12-26T12:13:14Z UTC (the environment clock at the final documentation change).
+- Tokens: no billed total is available in this environment. The budget counter cannot give one. The only figure is the current context window size: 331,824 tokens used. No total is estimated.
