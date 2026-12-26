@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="t d">
+  <title id="t">Growing room cross-section</title>
+  <desc id="d">Three shelf tiers of trays under LED bars, with environmental sensors and planting stages.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16392E"/>
+      <stop offset="1" stop-color="#0B2119"/>
+    </linearGradient>
+    <linearGradient id="led" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9F7C9" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E9F7C9" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#E9F7C9" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0" r="0.8">
+      <stop offset="0" stop-color="#C9EB9A" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#C9EB9A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- room -->
+  <rect x="0" y="0" width="960" height="560" fill="url(#wall)"/>
+  <rect x="0" y="0" width="960" height="180" fill="url(#glow)"/>
+
+  <!-- uprights and shelves -->
+  <g stroke="#2F6A55" stroke-width="6" stroke-linecap="round">
+    <line x1="120" y1="110" x2="120" y2="500"/>
+    <line x1="840" y1="110" x2="840" y2="500"/>
+    <line x1="360" y1="110" x2="360" y2="500"/>
+    <line x1="600" y1="110" x2="600" y2="500"/>
+  </g>
+  <g fill="#1E4D3D">
+    <rect x="110" y="236" width="740" height="10" rx="3"/>
+    <rect x="110" y="368" width="740" height="10" rx="3"/>
+    <rect x="110" y="500" width="740" height="10" rx="3"/>
+  </g>
+
+  <!-- LED bars -->
+  <g>
+    <rect x="130" y="128" width="700" height="8" rx="4" fill="#DDEFB8"/>
+    <rect x="130" y="128" width="700" height="8" rx="4" fill="url(#led)"/>
+    <rect x="130" y="260" width="700" height="8" rx="4" fill="#DDEFB8" opacity="0.9"/>
+    <rect x="130" y="392" width="700" height="8" rx="4" fill="#DDEFB8" opacity="0.9"/>
+  </g>
+  <g fill="#DDEFB8" opacity="0.08">
+    <polygon points="130,136 830,136 900,236 60,236"/>
+    <polygon points="130,268 830,268 900,368 60,368"/>
+    <polygon points="130,400 830,400 900,500 60,500"/>
+  </g>
+
+  <!-- trays and plants: tier 1 (Butterhead, ready for harvest) -->
+  <g>
+    <rect x="150" y="196" width="130" height="40" rx="6" fill="#6B8F3A"/>
+    <rect x="300" y="196" width="130" height="40" rx="6" fill="#6B8F3A"/>
+    <rect x="450" y="196" width="130" height="40" rx="6" fill="#6B8F3A"/>
+    <rect x="600" y="196" width="130" height="40" rx="6" fill="#6B8F3A"/>
+    <rect x="750" y="196" width="70" height="40" rx="6" fill="#6B8F3A" opacity="0.5"/>
+  </g>
+  <g fill="#9CD16C">
+    <circle cx="215" cy="186" r="26"/><circle cx="365" cy="184" r="28"/><circle cx="515" cy="186" r="26"/>
+    <circle cx="665" cy="184" r="27"/><circle cx="785" cy="188" r="18" opacity="0.6"/>
+  </g>
+
+  <!-- tier 2 (Thai basil, harvesting) -->
+  <g>
+    <rect x="150" y="328" width="200" height="40" rx="6" fill="#4F7A34"/>
+    <rect x="370" y="328" width="200" height="40" rx="6" fill="#4F7A34"/>
+    <rect x="590" y="328" width="180" height="40" rx="6" fill="#4F7A34" opacity="0.55"/>
+  </g>
+  <g fill="#7DBE57">
+    <ellipse cx="250" cy="314" rx="54" ry="30"/><ellipse cx="470" cy="312" rx="56" ry="32"/>
+    <ellipse cx="660" cy="316" rx="40" ry="22" opacity="0.7"/>
+  </g>
+
+  <!-- tier 3 (kale growing, pea shoots sown) -->
+  <g>
+    <rect x="150" y="460" width="260" height="40" rx="6" fill="#3D6B3A"/>
+    <rect x="430" y="460" width="170" height="40" rx="6" fill="#B8C9A1" opacity="0.35"/>
+    <rect x="620" y="460" width="150" height="40" rx="6" fill="#B8C9A1" opacity="0.35"/>
+  </g>
+  <g fill="#5FA553">
+    <path d="M200 458 q-10 -40 10 -70 q20 30 10 70z"/><path d="M240 458 q-6 -50 14 -86 q18 36 6 86z"/>
+    <path d="M280 458 q-12 -34 6 -62 q20 28 8 62z"/>
+  </g>
+
+  <!-- sensors -->
+  <g fill="#E0A458">
+    <circle cx="90" cy="180" r="7"/><circle cx="90" cy="312" r="7"/><circle cx="90" cy="444" r="7"/>
+  </g>
+  <g fill="none" stroke="#E0A458" stroke-width="2" stroke-dasharray="4 5" opacity="0.8">
+    <line x1="97" y1="180" x2="150" y2="180"/><line x1="97" y1="312" x2="150" y2="312"/><line x1="97" y1="444" x2="150" y2="444"/>
+  </g>
+
+  <!-- labels -->
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#CFE6C7" letter-spacing="1.5">
+    <text x="130" y="60" font-family="Georgia, serif" font-size="26" fill="#EAF4E4" letter-spacing="0">VR-01 · Dock Room A</text>
+    <text x="130" y="84">Seed reading 20.4 °C · 64 % RH · 900 ppm CO₂</text>
+  </g>
+</svg>

@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import { rooms, lifecycle, batches, lots, forecast, forecastTotal } from '../data/verdant';
+import certificate from '../data/certificate-sample.txt?raw';
+
+const base = import.meta.env.BASE_URL;
+
+// Weekly totals for the forecast chart (week = Monday of the expected harvest week).
+const weeks = [...new Map(
+  forecast.map((f) => [f.week, 0] as const)
+).keys()].sort().map((week) => ({
+  week,
+  grams: forecast.filter((f) => f.week === week).reduce((s, f) => s + f.grams, 0),
+}));
+const maxGrams = Math.max(...weeks.map((w) => w.grams));
+const fmt = (n: number) => n.toLocaleString('en-GB');
+const stageIndex = (state: string) => lifecycle.indexOf(state as (typeof lifecycle)[number]);
+---
+<Base
+  title="Verdant — Growing operations, traceability and harvest forecast"
+  description="Verdant is a demonstration of a native 4D desktop application for a commercial urban agriculture business: growing rooms, crop lifecycle, harvest forecast, production ledger and traceability certificates."
+>
+  <header class="wrap" style="display:flex;align-items:center;gap:14px;padding-top:22px;padding-bottom:6px">
+    <img src={`${base}art/leaf-mark.svg`} width="36" height="36" alt="" />
+    <strong style="font-family:Georgia,serif;font-size:22px;letter-spacing:.02em;color:var(--forest)">Verdant</strong>
+    <span style="margin-left:auto;font-size:13px;color:#5B7A6A">Native 4D desktop application · featured concept</span>
+  </header>
+
+  <div class="wrap">
+    <section style="border-top:0;padding-top:28px">
+      <p class="eyebrow">Commercial urban agriculture</p>
+      <h1 style="font-size:clamp(34px,5vw,56px);max-width:16ch;color:var(--forest)">Every gram, traceable from sown tray to subscriber.</h1>
+      <p style="max-width:62ch;font-size:18px">
+        Verdant runs multi-site growing rooms: crop varieties, planting batches, growing cycles, environmental
+        readings, harvests, quality grades and customer subscriptions. This site shows the concept and the
+        figures from the demonstration dataset behind the desktop application.
+      </p>
+      <img
+        src={`${base}art/growing-room.svg`}
+        alt="Cross-section of a growing room with three shelf tiers of trays under LED bars, sensors and batches at different stages."
+        style="width:100%;height:auto;border-radius:14px;box-shadow:0 18px 40px rgba(15,42,34,.18);margin-top:18px"
+      />
+    </section>
+
+    <section>
+      <p class="eyebrow">Growing rooms</p>
+      <h2>Visualisation of the rooms and their latest readings</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+        {rooms.map((r) => (
+          <article style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px">
+            <div class="eyebrow">{r.code} · {r.site}</div>
+            <h3 style="margin-top:4px">{r.name}</h3>
+            <p style="margin:0;color:#5B7A6A">Capacity {r.trays} trays</p>
+            <dl style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;font-size:14px">
+              <dt>Temperature</dt><dd style="margin:0">{r.tempC} °C</dd>
+              <dt>Humidity</dt><dd style="margin:0">{r.humidity} %</dd>
+              <dt>CO₂</dt><dd style="margin:0">{fmt(r.co2)} ppm</dd>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">Crop lifecycle</p>
+      <h2>Timeline of each planting batch</h2>
+      <p style="max-width:66ch">Batches move one step at a time: sown → germinating → growing → harvesting → closed. Skipped or repeated transitions are rejected, and every accepted change is written to an audit record.</p>
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 18px">
+        {batches.map((b) => (
+          <div style="display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)">
+            <div>
+              <strong>{b.code}</strong><br />
+              <span style="font-size:14px;color:#5B7A6A">{b.crop} · {b.trays} trays · {b.room}</span>
+            </div>
+            <ol style="list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0;padding:0">
+              {lifecycle.map((stage, i) => (
+                <li style={`text-align:center;font-size:12px;padding:8px 4px;border-radius:999px;background:${i <= stageIndex(b.state) ? (i === stageIndex(b.state) ? 'var(--amber)' : 'var(--leaf)') : '#E8EFE9'};color:${i <= stageIndex(b.state) ? 'var(--forest)' : '#7A9184'};font-weight:${i === stageIndex(b.state) ? 700 : 400}`}>
+                  {stage}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">Harvest forecast</p>
+      <h2>Expected grams by harvest week</h2>
+      <p style="max-width:66ch">Expected harvest = sowing date + the variety's cycle. Expected grams = trays × the variety's yield per tray. Closed batches are excluded. Total expected: <strong>{fmt(forecastTotal)} g</strong>.</p>
+      <svg viewBox="0 0 720 260" role="img" aria-label="Bar chart of expected grams per harvest week" style="width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:12px">
+        {weeks.map((w, i) => {
+          const barW = 120;
+          const gap = (720 - weeks.length * barW) / (weeks.length + 1);
+          const x = gap + i * (barW + gap);
+          const h = Math.round((w.grams / maxGrams) * 160);
+          return (
+            <g>
+              <rect x={x} y={220 - h} width={barW} height={h} rx="6" fill="#2E5E4E" />
+              <text x={x + barW / 2} y={220 - h - 8} text-anchor="middle" font-size="14" fill="#10231C">{fmt(w.grams)} g</text>
+              <text x={x + barW / 2} y="244" text-anchor="middle" font-size="13" fill="#5B7A6A">w/c {w.week}</text>
+            </g>
+          );
+        })}
+        <line x1="0" y1="220" x2="720" y2="220" stroke="#D6E2D7" />
+      </svg>
+      <table style="width:100%;border-collapse:collapse;margin-top:16px;background:var(--card);font-size:14px">
+        <thead><tr style="text-align:left;border-bottom:2px solid var(--line)"><th style="padding:8px">Batch</th><th>Crop</th><th>Expected harvest</th><th style="text-align:right;padding-right:8px">Expected grams</th></tr></thead>
+        <tbody>
+          {forecast.map((f) => (
+            <tr style="border-bottom:1px solid var(--line)"><td style="padding:8px">{f.code}</td><td>{f.crop}</td><td>{f.expectedHarvest}</td><td style="text-align:right;padding-right:8px">{fmt(f.grams)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <p class="eyebrow">Production ledger</p>
+      <h2>Harvest lots and customer allocation</h2>
+      <p style="max-width:66ch">Saleable grams are grade A plus grade B. Allocations cannot exceed what remains on a lot, and a rejected allocation saves nothing.</p>
+      <table style="width:100%;border-collapse:collapse;background:var(--card);font-size:14px">
+        <thead><tr style="text-align:left;border-bottom:2px solid var(--line)"><th style="padding:8px">Lot</th><th>Crop</th><th>Harvested</th><th style="text-align:right">Grade A</th><th style="text-align:right">Grade B</th><th style="text-align:right">Reject</th><th style="text-align:right">Remaining</th><th style="padding-left:14px">Allocations</th></tr></thead>
+        <tbody>
+          {lots.map((l) => (
+            <tr style="border-bottom:1px solid var(--line);vertical-align:top">
+              <td style="padding:8px"><code>{l.lot}</code></td>
+              <td>{l.crop}</td>
+              <td>{l.harvestedOn}</td>
+              <td style="text-align:right">{fmt(l.gradeA)} g</td>
+              <td style="text-align:right">{fmt(l.gradeB)} g</td>
+              <td style="text-align:right">{fmt(l.reject)} g</td>
+              <td style="text-align:right"><strong>{fmt(l.gradeA + l.gradeB - l.allocated)} g</strong></td>
+              <td style="padding-left:14px">{l.customers}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <p class="eyebrow">Traceability</p>
+      <h2>Certificate for a harvest lot</h2>
+      <p style="max-width:66ch">Generated from persisted records: the harvest, its batch, variety, room, the lifecycle audit trail and allocations. The sample below is the plain-text output of the desktop application's certificate builder from the acceptance run (lot VH-2026-0003). It is not a PDF yet.</p>
+      <pre style="background:#0F2A22;color:#EAF4E4;padding:22px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.5">{certificate}</pre>
+    </section>
+
+    <section>
+      <p class="eyebrow">About this demonstration</p>
+      <h2>What is real, and what is not yet</h2>
+      <ul style="max-width:72ch;padding-left:20px">
+        <li>Real: the 4D 21 project compiles; batch lifecycle, harvest and allocation rules, the forecast and the certificate run in an automated acceptance test (24/24) and a second-process persistence test (5/5).</li>
+        <li>Real: external data is fetched with the 4D HTTP client from Open-Meteo (weather) and GBIF (taxonomy); the test run received live responses.</li>
+        <li>Not yet: PDF rendering of certificates and reports, the Hero transitions, themes and saved preferences, and an interactive GUI test. The dashboard form is structurally validated but was not driven in a running window.</li>
+        <li>Not used: OpenRouter-generated imagery. Its connection failed (401) and the key was not set, so the artwork on this page was drawn by hand as SVG.</li>
+      </ul>
+    </section>
+  </div>
+  <div class="wrap"><footer>Verdant is a fictional company created for a 4D demonstration. Figures are demonstration data.</footer></div>
+</Base>
