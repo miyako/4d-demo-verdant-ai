@@ -1,0 +1,22 @@
+# 4D data, logs and derived files
+[dD][aA][tT][aA]/
+Logs/
+DerivedData/
+Libraries/
+userPreferences.*/
+test-data/
+test-results/
+compile.json
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Astro site build output and dependencies
+site/node_modules/
+site/dist/
+site/.astro/
+DerivedData/
+Project/DerivedData/
+Project/userPreferences.*/

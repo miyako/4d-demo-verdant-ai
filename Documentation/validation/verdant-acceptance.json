@@ -1,0 +1,148 @@
+{
+	"passed": 24,
+	"total": 24,
+	"checks": [
+		{
+			"label": "seed creates three growing rooms, four varieties and four batches",
+			"passed": true,
+			"detail": "rooms=3 varieties=4 batches=4"
+		},
+		{
+			"label": "seed reports success without error",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"label": "second seed does not duplicate data",
+			"passed": true,
+			"detail": "batches=4"
+		},
+		{
+			"label": "skipping germinating is rejected",
+			"passed": true,
+			"detail": "Invalid transition sown → growing."
+		},
+		{
+			"label": "rejected transition writes no audit record",
+			"passed": true,
+			"detail": "audit=9"
+		},
+		{
+			"label": "repeating the current state is an idempotent success",
+			"passed": true,
+			"detail": "Batch is already growing."
+		},
+		{
+			"label": "idempotent repeat writes no audit record",
+			"passed": true,
+			"detail": "audit=9"
+		},
+		{
+			"label": "growing advances to harvesting",
+			"passed": true,
+			"detail": "Batch VB-2611-03 is now harvesting."
+		},
+		{
+			"label": "transition writes exactly one audit record",
+			"passed": true,
+			"detail": "audit=10"
+		},
+		{
+			"label": "batch over room tray capacity is rejected",
+			"passed": true,
+			"detail": "Room VR-02 holds 48 trays; 99 requested."
+		},
+		{
+			"label": "duplicate batch code is rejected",
+			"passed": true,
+			"detail": "Batch code VB-2611-03 already exists."
+		},
+		{
+			"label": "harvest on a batch that is not harvesting is rejected",
+			"passed": true,
+			"detail": "Harvests can only be recorded while the batch is harvesting (currently sown)."
+		},
+		{
+			"label": "harvest records a lot code",
+			"passed": true,
+			"detail": "VH-2026-0003"
+		},
+		{
+			"label": "available grams equal grade A plus grade B",
+			"passed": true,
+			"detail": "1500"
+		},
+		{
+			"label": "over-allocation is rejected",
+			"passed": true,
+			"detail": "Only 1,500 g remain on this lot; 1,600 g requested."
+		},
+		{
+			"label": "rejected allocation saves nothing",
+			"passed": true,
+			"detail": "available=1500"
+		},
+		{
+			"label": "allocation of exactly the remaining grams is accepted",
+			"passed": true,
+			"detail": "1,500 g allocated to Northline Subscription."
+		},
+		{
+			"label": "remaining balance reaches zero",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"label": "allocation against an exhausted lot is rejected",
+			"passed": true,
+			"detail": "Only 0 g remain on this lot; 1 g requested."
+		},
+		{
+			"label": "forecast lists every open batch",
+			"passed": true,
+			"detail": "open=3"
+		},
+		{
+			"label": "weekly forecast totals reconcile to batch totals",
+			"passed": true,
+			"detail": "weeks=10880 batches=10880"
+		},
+		{
+			"label": "traceability certificate is built from persisted lot",
+			"passed": true,
+			"detail": "VERDANT — TRACEABILITY CERTIFICATE\nLot VH-2026-0003\n\nBatch  "
+		},
+		{
+			"label": "Open-Meteo request returns current conditions (network)",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"label": "GBIF species match returns a usage key (network)",
+			"passed": true,
+			"detail": ""
+		}
+	],
+	"external": {
+		"weather": {
+			"success": true,
+			"source": "Open-Meteo",
+			"url": "https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current=temperature_2m,relative_humidity_2m&timezone=UTC",
+			"message": "",
+			"temperatureC": 12.4,
+			"humidityPct": 76,
+			"observedAt": "2026-12-26T10:45",
+			"retrievedAt": "2026-12-26 19:46:26"
+		},
+		"taxon": {
+			"success": true,
+			"source": "GBIF",
+			"url": "https://api.gbif.org/v1/species/match?name=Lactuca%20sativa",
+			"message": "",
+			"usageKey": 7403263,
+			"canonicalName": "Lactuca sativa",
+			"confidence": 99,
+			"retrievedAt": "2026-12-26 19:46:27"
+		}
+	}
+}

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="Verdant" uuid="5898C43AF41641E99145289FFB249ED6" collation_locale="en">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="GrowingRooms" uuid="15F666ED42EB4EFD92802E32619BEA0C" id="1">
+		<field name="ID" uuid="A90AED2D92B74B9F8D36C67D81D308E5" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="roomCode" uuid="CF572F9131E645AD9BFCF0567F0E439D" type="10" limiting_length="20" unique="true" not_null="true" never_null="true" id="2"/>
+		<field name="roomName" uuid="728D0F566D8E43BFADCB44765EE4FC15" type="10" limiting_length="120" id="3"/>
+		<field name="site" uuid="8CBC54A3933B45A7AF0533B0E6A9246D" type="10" limiting_length="80" id="4"/>
+		<field name="areaM2" uuid="8490669CC191424F8C7E7602340AC7E1" type="6" id="5"/>
+		<field name="trayCapacity" uuid="66B059E44BD14C8F8F1199F223152DF3" type="4" id="6"/>
+		<field name="targetTempC" uuid="9C493A2746684C41A0317422F0345116" type="6" id="7"/>
+		<field name="notes" uuid="1E5D14E642034AB0B94AC51901CBB7FB" type="14" id="8"/>
+		<primary_key field_name="ID" field_uuid="A90AED2D92B74B9F8D36C67D81D308E5"/>
+	</table>
+	<table name="CropVarieties" uuid="4F6C9227058D4A2EA4690BC4F58D91A0" id="2">
+		<field name="ID" uuid="015BDB5BCEED45F5BF25BAE5B185F0DB" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="varietyCode" uuid="C68934B057D9407D89C2611252B447D5" type="10" limiting_length="20" unique="true" not_null="true" never_null="true" id="2"/>
+		<field name="commonName" uuid="8FD2F6CEC4CE4B09A17AFFBCEF09C487" type="10" limiting_length="120" id="3"/>
+		<field name="latinName" uuid="C5F1B261FBD94F929A974EA869A515A8" type="10" limiting_length="120" id="4"/>
+		<field name="gbifTaxonKey" uuid="6851C237C572437D92BAF02235D82CA7" type="4" id="5"/>
+		<field name="targetDays" uuid="15831E3864D64AC19E5DB83B17DB7F64" type="4" id="6"/>
+		<field name="expectedGPerTray" uuid="DB5580EF96FF4BC4BBB1DE13E4204383" type="6" id="7"/>
+		<field name="notes" uuid="B0A9B779235B4337854C2951819E2D8E" type="14" id="8"/>
+		<primary_key field_name="ID" field_uuid="015BDB5BCEED45F5BF25BAE5B185F0DB"/>
+	</table>
+	<table name="PlantingBatches" uuid="6D08F5BE8CEF46EC8A91FD8E3E7D51A8" id="3">
+		<field name="ID" uuid="E793ED93ED034D3CB9B50C4A5B28D296" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="batchCode" uuid="C5DC7BDBBB0D4AD7AD22BCC39AD65A99" type="10" limiting_length="24" unique="true" not_null="true" never_null="true" id="2"/>
+		<field name="varietyID" uuid="B74E42A4BF8E401C97A63C98362B7AA2" type="4" id="3"/>
+		<field name="roomID" uuid="C15DA28AA70A458FABA8FA08E843E0A7" type="4" id="4"/>
+		<field name="trays" uuid="F4AC5A35CD4144C7A6DEB803280B8F11" type="4" id="5"/>
+		<field name="sownOn" uuid="14A1176524554A63AAC307B9DEFC3868" type="8" id="6"/>
+		<field name="state" uuid="6FDA5DECF367429B8BF5FFEA5EB417AC" type="10" limiting_length="30" id="7"/>
+		<field name="notes" uuid="DCFDB5FC6E57494D98812CD882559F39" type="14" id="8"/>
+		<primary_key field_name="ID" field_uuid="E793ED93ED034D3CB9B50C4A5B28D296"/>
+	</table>
+	<table name="StateChanges" uuid="3AC150198B384DC6BEEF4C3D6B6C88B0" id="4">
+		<field name="ID" uuid="2F1267D82704493A9BAD30858C37888D" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="batchID" uuid="4482FE02F64A49FCA9C14B82031B7482" type="4" id="2"/>
+		<field name="fromState" uuid="B603CAB1E2724890AA24A22A7983A20E" type="10" limiting_length="30" id="3"/>
+		<field name="toState" uuid="0E40D3424429402CA65FF6BB074E221B" type="10" limiting_length="30" id="4"/>
+		<field name="changedAt" uuid="6D1D4C73DC34433BA2EACC4F1D422FBF" type="10" limiting_length="30" id="5"/>
+		<primary_key field_name="ID" field_uuid="2F1267D82704493A9BAD30858C37888D"/>
+	</table>
+	<table name="EnvReadings" uuid="4169421BA48B44A38098788E7AF4FF42" id="5">
+		<field name="ID" uuid="2FB6AE9B49C34E7C8823CAE81BE9931D" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="roomID" uuid="0F1AB66D1BF940069FB499F3A6E371A9" type="4" id="2"/>
+		<field name="measuredOn" uuid="D9906887C61D4E1781F9F92B44C14038" type="8" id="3"/>
+		<field name="tempC" uuid="CDE0DB4DA36148D298DD0719324E430B" type="6" id="4"/>
+		<field name="humidityPct" uuid="F8E37B368C9143AE9120F1F8B17724F3" type="6" id="5"/>
+		<field name="co2ppm" uuid="079AB878DC9944639ABA2DC286720F62" type="4" id="6"/>
+		<field name="source" uuid="AE25806CC14C447C99F5CE45AD32820B" type="10" limiting_length="60" id="7"/>
+		<primary_key field_name="ID" field_uuid="2FB6AE9B49C34E7C8823CAE81BE9931D"/>
+	</table>
+	<table name="Harvests" uuid="1D31BBD5C21243649E17B8869C4763AC" id="6">
+		<field name="ID" uuid="72CB1B5FE4A641B9982C1AC950AC3436" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="batchID" uuid="BB991515C0F34A3D9012961C52719FDC" type="4" id="2"/>
+		<field name="harvestedOn" uuid="68E3AA6758E649A4859030E66149E92C" type="8" id="3"/>
+		<field name="gradeAG" uuid="B103097569584E1AAF236120E5F626D4" type="6" id="4"/>
+		<field name="gradeBG" uuid="A5FAB424E87642E291E777DD7514B738" type="6" id="5"/>
+		<field name="rejectG" uuid="454F5E8B161248F7AD1902453389FDE8" type="6" id="6"/>
+		<field name="lotCode" uuid="E687BD6E3FB946AFA61FFBEBB911E6F5" type="10" limiting_length="32" unique="true" id="7"/>
+		<primary_key field_name="ID" field_uuid="72CB1B5FE4A641B9982C1AC950AC3436"/>
+	</table>
+	<table name="Allocations" uuid="31E0C41BBF544EC286930423BFFAB4B8" id="7">
+		<field name="ID" uuid="96D348EF9F14409889C2524985481E18" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="harvestID" uuid="98CA65144D6F4B3697032C851E33151B" type="4" id="2"/>
+		<field name="customer" uuid="B62A06A702D7415385F8D764E7EE9DBC" type="10" limiting_length="120" id="3"/>
+		<field name="grams" uuid="2A137C3B002D42A793CE86F99AD52E5E" type="6" id="4"/>
+		<field name="allocatedOn" uuid="5D0B40A932EA40E69038C84093A515AE" type="8" id="5"/>
+		<primary_key field_name="ID" field_uuid="96D348EF9F14409889C2524985481E18"/>
+	</table>
+	<relation uuid="AD032457EEF043B3AAD66895013870F5" name_Nto1="variety" name_1toN="batches" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="B74E42A4BF8E401C97A63C98362B7AA2" name="varietyID">
+				<table_ref uuid="6D08F5BE8CEF46EC8A91FD8E3E7D51A8" name="PlantingBatches"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="015BDB5BCEED45F5BF25BAE5B185F0DB" name="ID">
+				<table_ref uuid="4F6C9227058D4A2EA4690BC4F58D91A0" name="CropVarieties"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="F649915EAB4B422DAD8A2B5BC0500C91" name_Nto1="room" name_1toN="batches" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="C15DA28AA70A458FABA8FA08E843E0A7" name="roomID">
+				<table_ref uuid="6D08F5BE8CEF46EC8A91FD8E3E7D51A8" name="PlantingBatches"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="A90AED2D92B74B9F8D36C67D81D308E5" name="ID">
+				<table_ref uuid="15F666ED42EB4EFD92802E32619BEA0C" name="GrowingRooms"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="AC9616B849504FEDAF7BAA7E5D28375F" name_Nto1="batch" name_1toN="stateChanges" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="4482FE02F64A49FCA9C14B82031B7482" name="batchID">
+				<table_ref uuid="3AC150198B384DC6BEEF4C3D6B6C88B0" name="StateChanges"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="E793ED93ED034D3CB9B50C4A5B28D296" name="ID">
+				<table_ref uuid="6D08F5BE8CEF46EC8A91FD8E3E7D51A8" name="PlantingBatches"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="581408EAD0BF424FA80F1A486D6671C8" name_Nto1="room" name_1toN="readings" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="0F1AB66D1BF940069FB499F3A6E371A9" name="roomID">
+				<table_ref uuid="4169421BA48B44A38098788E7AF4FF42" name="EnvReadings"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="A90AED2D92B74B9F8D36C67D81D308E5" name="ID">
+				<table_ref uuid="15F666ED42EB4EFD92802E32619BEA0C" name="GrowingRooms"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="810A28561DBB40DBA7DEBBDB067234CC" name_Nto1="batch" name_1toN="harvests" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="BB991515C0F34A3D9012961C52719FDC" name="batchID">
+				<table_ref uuid="1D31BBD5C21243649E17B8869C4763AC" name="Harvests"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="E793ED93ED034D3CB9B50C4A5B28D296" name="ID">
+				<table_ref uuid="6D08F5BE8CEF46EC8A91FD8E3E7D51A8" name="PlantingBatches"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="0901E814B4D94EC8B162B8582A4F428E" name_Nto1="harvest" name_1toN="allocations" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="98CA65144D6F4B3697032C851E33151B" name="harvestID">
+				<table_ref uuid="31E0C41BBF544EC286930423BFFAB4B8" name="Allocations"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="72CB1B5FE4A641B9982C1AC950AC3436" name="ID">
+				<table_ref uuid="1D31BBD5C21243649E17B8869C4763AC" name="Harvests"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="0DA3B40E1F7D419B9B4CD024C989189D" type="7">
+		<field_ref uuid="A90AED2D92B74B9F8D36C67D81D308E5" name="ID">
+			<table_ref uuid="15F666ED42EB4EFD92802E32619BEA0C" name="GrowingRooms"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="AA3DD6B9EB5143BBAA5E00A25E660359" type="7">
+		<field_ref uuid="015BDB5BCEED45F5BF25BAE5B185F0DB" name="ID">
+			<table_ref uuid="4F6C9227058D4A2EA4690BC4F58D91A0" name="CropVarieties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="BB09210CD87942B19B25D273FF7CB684" type="7">
+		<field_ref uuid="E793ED93ED034D3CB9B50C4A5B28D296" name="ID">
+			<table_ref uuid="6D08F5BE8CEF46EC8A91FD8E3E7D51A8" name="PlantingBatches"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="9336EB88498E47C3BB63262095C4490F" type="7">
+		<field_ref uuid="2F1267D82704493A9BAD30858C37888D" name="ID">
+			<table_ref uuid="3AC150198B384DC6BEEF4C3D6B6C88B0" name="StateChanges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="0B69DF213B3C46A4ABAC85479CA4F0BA" type="7">
+		<field_ref uuid="2FB6AE9B49C34E7C8823CAE81BE9931D" name="ID">
+			<table_ref uuid="4169421BA48B44A38098788E7AF4FF42" name="EnvReadings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="9A72E0EE8C0C4BFD96C2B97AACF9C1DF" type="7">
+		<field_ref uuid="72CB1B5FE4A641B9982C1AC950AC3436" name="ID">
+			<table_ref uuid="1D31BBD5C21243649E17B8869C4763AC" name="Harvests"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="22731E5D01EB4126940D055AC4C7C5D9" type="7">
+		<field_ref uuid="96D348EF9F14409889C2524985481E18" name="ID">
+			<table_ref uuid="31E0C41BBF544EC286930423BFFAB4B8" name="Allocations"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="3C58406D7EA8424A955EE4E942071A3F" type="1">
+		<field_ref uuid="CF572F9131E645AD9BFCF0567F0E439D" name="roomCode">
+			<table_ref uuid="15F666ED42EB4EFD92802E32619BEA0C" name="GrowingRooms"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="176D9029FE854D4EA16EA875FA55E7B8" type="1">
+		<field_ref uuid="C68934B057D9407D89C2611252B447D5" name="varietyCode">
+			<table_ref uuid="4F6C9227058D4A2EA4690BC4F58D91A0" name="CropVarieties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="F68F4861386240E793DBC490E0B0198A" type="1">
+		<field_ref uuid="C5DC7BDBBB0D4AD7AD22BCC39AD65A99" name="batchCode">
+			<table_ref uuid="6D08F5BE8CEF46EC8A91FD8E3E7D51A8" name="PlantingBatches"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C84D0231AF89415AACE80199A67A8714" type="1">
+		<field_ref uuid="E687BD6E3FB946AFA61FFBEBB911E6F5" name="lotCode">
+			<table_ref uuid="1D31BBD5C21243649E17B8869C4763AC" name="Harvests"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="E811787D68684CECA1889D0671A73236" type="3">
+		<field_ref uuid="B74E42A4BF8E401C97A63C98362B7AA2" name="varietyID">
+			<table_ref uuid="6D08F5BE8CEF46EC8A91FD8E3E7D51A8" name="PlantingBatches"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="08C64BDAC19B4389BCB4178C9588204E" type="3">
+		<field_ref uuid="C15DA28AA70A458FABA8FA08E843E0A7" name="roomID">
+			<table_ref uuid="6D08F5BE8CEF46EC8A91FD8E3E7D51A8" name="PlantingBatches"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="2E03AC4F2A6A418BBAE564B10C81B92D" type="3">
+		<field_ref uuid="4482FE02F64A49FCA9C14B82031B7482" name="batchID">
+			<table_ref uuid="3AC150198B384DC6BEEF4C3D6B6C88B0" name="StateChanges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C2C75453B7E9452481EFE61B03283052" type="3">
+		<field_ref uuid="0F1AB66D1BF940069FB499F3A6E371A9" name="roomID">
+			<table_ref uuid="4169421BA48B44A38098788E7AF4FF42" name="EnvReadings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="BF38607DA6B8485C9CE7C08D17B5C0F7" type="3">
+		<field_ref uuid="BB991515C0F34A3D9012961C52719FDC" name="batchID">
+			<table_ref uuid="1D31BBD5C21243649E17B8869C4763AC" name="Harvests"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="3E77EB7FE8AB48F692B5B68141C44248" type="3">
+		<field_ref uuid="98CA65144D6F4B3697032C851E33151B" name="harvestID">
+			<table_ref uuid="31E0C41BBF544EC286930423BFFAB4B8" name="Allocations"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
+</base>

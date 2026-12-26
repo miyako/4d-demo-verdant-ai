@@ -1,0 +1,357 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1080,
+	"windowMinHeight": 780,
+	"windowMaxWidth": 1080,
+	"windowMaxHeight": 780,
+	"width": 1080,
+	"height": 780,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"windowTitle": "Verdant — Growing operations",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"colorScheme": "light",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"rPaper": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1080,
+					"height": 780,
+					"fill": "#F4F7F3",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 0
+				},
+				"rHeader": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1080,
+					"height": 76,
+					"fill": "#0F2A22",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 0
+				},
+				"rAccent": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 76,
+					"width": 1080,
+					"height": 4,
+					"fill": "#7FB069",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 0
+				},
+				"rBrand": {
+					"type": "text",
+					"text": "VERDANT",
+					"left": 24,
+					"top": 14,
+					"width": 420,
+					"height": 32,
+					"fontSize": 26,
+					"fontFamily": "Georgia",
+					"stroke": "#EAF4E4",
+					"textAlign": "left",
+					"fontWeight": "bold"
+				},
+				"rSub": {
+					"type": "text",
+					"text": "GROWING OPERATIONS  ·  BATCH LIFECYCLE  ·  HARVEST FORECAST",
+					"left": 26,
+					"top": 48,
+					"width": 700,
+					"height": 16,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#A8C9A0",
+					"textAlign": "left",
+					"fontWeight": "bold"
+				},
+				"rStatus": {
+					"type": "input",
+					"dataSource": "Form.statusText",
+					"dataSourceTypeHint": "text",
+					"left": 560,
+					"top": 22,
+					"width": 496,
+					"height": 32,
+					"fontSize": 13,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#EAF4E4",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "right"
+				},
+				"rListLabel": {
+					"type": "text",
+					"text": "OPEN BATCHES  ·  expected harvest = sown date + variety cycle",
+					"left": 24,
+					"top": 96,
+					"width": 700,
+					"height": 18,
+					"fontSize": 11,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#2E5E4E",
+					"textAlign": "left",
+					"fontWeight": "bold"
+				},
+				"lbBatches": {
+					"type": "listbox",
+					"left": 24,
+					"top": 118,
+					"width": 1032,
+					"height": 250,
+					"listboxType": "collection",
+					"dataSource": "Form.batchRows",
+					"currentItemSource": "Form.currentBatch",
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"showHeaders": true,
+					"headerHeight": "24px",
+					"columns": [
+						{
+							"name": "batchCode",
+							"dataSource": "This.batchCode",
+							"width": 130,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_batchCode",
+								"text": "Batch"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "variety",
+							"dataSource": "This.variety",
+							"width": 200,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_variety",
+								"text": "Variety"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "room",
+							"dataSource": "This.room",
+							"width": 100,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_room",
+								"text": "Room"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "state",
+							"dataSource": "This.state",
+							"width": 130,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_state",
+								"text": "State"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "trays",
+							"dataSource": "This.trays",
+							"width": 80,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_trays",
+								"text": "Trays"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "expectedHarvest",
+							"dataSource": "This.expectedHarvest",
+							"width": 150,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_expectedHarvest",
+								"text": "Expected harvest"
+							},
+							"textAlign": "center"
+						},
+						{
+							"name": "expectedGrams",
+							"dataSource": "This.expectedGrams",
+							"width": 200,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_expectedGrams",
+								"text": "Expected grams"
+							},
+							"textAlign": "right"
+						}
+					],
+					"events": [
+						"onSelectionChange"
+					],
+					"method": "ObjectMethods/lbBatches.4dm"
+				},
+				"rDetailLabel": {
+					"type": "text",
+					"text": "DETAIL  ·  batch record, certificate and external data",
+					"left": 24,
+					"top": 384,
+					"width": 700,
+					"height": 18,
+					"fontSize": 11,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#2E5E4E",
+					"textAlign": "left",
+					"fontWeight": "bold"
+				},
+				"detailText": {
+					"type": "input",
+					"dataSource": "Form.detailText",
+					"dataSourceTypeHint": "text",
+					"left": 24,
+					"top": 408,
+					"width": 640,
+					"height": 300,
+					"fontSize": 13,
+					"fontFamily": "Menlo",
+					"stroke": "#10231C",
+					"fill": "#FFFFFF",
+					"enterable": false,
+					"borderStyle": "solid",
+					"borderRadius": 4,
+					"multiline": "yes"
+				},
+				"btnAdvance": {
+					"type": "button",
+					"text": "Advance lifecycle state",
+					"left": 690,
+					"top": 408,
+					"width": 366,
+					"height": 36,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnAdvance.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnHarvest": {
+					"type": "button",
+					"text": "Record harvest (grade A/B) — demo",
+					"left": 690,
+					"top": 452,
+					"width": 366,
+					"height": 36,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnHarvest.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnCertificate": {
+					"type": "button",
+					"text": "Traceability certificate",
+					"left": 690,
+					"top": 496,
+					"width": 366,
+					"height": 36,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnCertificate.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnWeather": {
+					"type": "button",
+					"text": "Outdoor weather (Open-Meteo)",
+					"left": 690,
+					"top": 540,
+					"width": 366,
+					"height": 36,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnWeather.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnRefresh": {
+					"type": "button",
+					"text": "Refresh",
+					"left": 690,
+					"top": 584,
+					"width": 366,
+					"height": 36,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnRefresh.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"rFoot": {
+					"type": "text",
+					"text": "Business rules, transactions and audit trail live in the domain services; external data is advisory.",
+					"left": 24,
+					"top": 736,
+					"width": 1032,
+					"height": 18,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#5B7A6A",
+					"textAlign": "left"
+				}
+			}
+		}
+	]
+}

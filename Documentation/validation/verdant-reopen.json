@@ -1,0 +1,31 @@
+{
+	"passed": 5,
+	"total": 5,
+	"checks": [
+		{
+			"label": "three harvests persisted",
+			"passed": true,
+			"detail": "harvests=3"
+		},
+		{
+			"label": "three allocations persisted",
+			"passed": true,
+			"detail": "allocations=3"
+		},
+		{
+			"label": "batch states persisted",
+			"passed": true,
+			"detail": "states checked"
+		},
+		{
+			"label": "allocated lot balance persisted as zero",
+			"passed": true,
+			"detail": "lot=True"
+		},
+		{
+			"label": "audit trail persisted for every transition",
+			"passed": true,
+			"detail": "audit=10"
+		}
+	]
+}
