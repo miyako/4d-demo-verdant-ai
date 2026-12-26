@@ -344,7 +344,7 @@
 					"type": "text",
 					"text": "Business rules, transactions and audit trail live in the domain services; external data is advisory.",
 					"left": 24,
-					"top": 736,
+					"top": 750,
 					"width": 1032,
 					"height": 18,
 					"fontSize": 10,
@@ -492,6 +492,22 @@
 					"stroke": "#10231C",
 					"textAlign": "center",
 					"method": "ObjectMethods/btnReportPDF.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnViews": {
+					"type": "button",
+					"text": "Operations views",
+					"left": 690,
+					"top": 714,
+					"width": 366,
+					"height": 30,
+					"style": "regular",
+					"fontSize": 12,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnViews.4dm",
 					"events": [
 						"onClick"
 					]

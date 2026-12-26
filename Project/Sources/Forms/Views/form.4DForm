@@ -1,0 +1,1522 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1080,
+	"windowMinHeight": 780,
+	"windowMaxWidth": 1080,
+	"windowMaxHeight": 780,
+	"width": 1080,
+	"height": 780,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "Verdant — Operations views",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"colorScheme": "light",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"rPaper": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1080,
+					"height": 780,
+					"fill": "#F4F7F3",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 0
+				},
+				"rHeader": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1080,
+					"height": 76,
+					"fill": "#0F2A22",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 0
+				},
+				"rAccent": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 76,
+					"width": 1080,
+					"height": 4,
+					"fill": "#7FB069",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 0
+				},
+				"rBrand": {
+					"type": "text",
+					"text": "VERDANT · OPERATIONS",
+					"left": 24,
+					"top": 14,
+					"width": 600,
+					"height": 32,
+					"fontSize": 26,
+					"fontFamily": "Georgia",
+					"stroke": "#EAF4E4",
+					"textAlign": "left",
+					"fontWeight": "bold"
+				},
+				"rSub": {
+					"type": "text",
+					"text": "Rooms, lifecycle, forecast, ledger, allocations, inputs and subscriptions",
+					"left": 26,
+					"top": 48,
+					"width": 800,
+					"height": 16,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#A8C9A0",
+					"textAlign": "left",
+					"fontWeight": "bold"
+				},
+				"rTitle": {
+					"type": "input",
+					"dataSource": "Form.viewTitle",
+					"dataSourceTypeHint": "text",
+					"left": 24,
+					"top": 90,
+					"width": 1032,
+					"height": 24,
+					"fontSize": 14,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#2E5E4E",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fontWeight": "bold"
+				},
+				"navRooms": {
+					"type": "button",
+					"text": "Growing rooms",
+					"left": 24,
+					"top": 124,
+					"width": 170,
+					"height": 44,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/navRooms.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navTimeline": {
+					"type": "button",
+					"text": "Lifecycle timeline",
+					"left": 24,
+					"top": 180,
+					"width": 170,
+					"height": 44,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/navTimeline.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navForecast": {
+					"type": "button",
+					"text": "Harvest forecast",
+					"left": 24,
+					"top": 236,
+					"width": 170,
+					"height": 44,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/navForecast.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navLedger": {
+					"type": "button",
+					"text": "Production ledger",
+					"left": 24,
+					"top": 292,
+					"width": 170,
+					"height": 44,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/navLedger.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navAllocations": {
+					"type": "button",
+					"text": "Allocations",
+					"left": 24,
+					"top": 348,
+					"width": 170,
+					"height": 44,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/navAllocations.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navInputs": {
+					"type": "button",
+					"text": "Nutrients & QC",
+					"left": 24,
+					"top": 404,
+					"width": 170,
+					"height": 44,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/navInputs.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navSubs": {
+					"type": "button",
+					"text": "Subscriptions",
+					"left": 24,
+					"top": 460,
+					"width": 170,
+					"height": 44,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/navSubs.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnViewsClose": {
+					"type": "button",
+					"text": "Close",
+					"left": 24,
+					"top": 700,
+					"width": 170,
+					"height": 40,
+					"style": "regular",
+					"fontSize": 13,
+					"stroke": "#10231C",
+					"textAlign": "center",
+					"method": "ObjectMethods/btnViewsClose.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"rContent": {
+					"type": "rectangle",
+					"left": 212,
+					"top": 120,
+					"width": 844,
+					"height": 620,
+					"fill": "#FFFFFF",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 0
+				},
+				"lbRooms": {
+					"type": "listbox",
+					"left": 224,
+					"top": 132,
+					"width": 820,
+					"height": 596,
+					"listboxType": "collection",
+					"dataSource": "Form.rowsRooms",
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"showHeaders": true,
+					"headerHeight": "24px",
+					"columns": [
+						{
+							"name": "roomCode",
+							"dataSource": "This.roomCode",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_roomCode_roomCode",
+								"text": "Room"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "roomName",
+							"dataSource": "This.roomName",
+							"width": 170,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_roomName_roomName",
+								"text": "Name"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "site",
+							"dataSource": "This.site",
+							"width": 120,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_site_site",
+								"text": "Site"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "capacity",
+							"dataSource": "This.capacity",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_capacity_capacity",
+								"text": "Capacity"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "traysInUse",
+							"dataSource": "This.traysInUse",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_traysInUse_traysInUse",
+								"text": "Trays in use"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "openBatches",
+							"dataSource": "This.openBatches",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_openBatches_openBatches",
+								"text": "Open batches"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "tempC",
+							"dataSource": "This.tempC",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_tempC_tempC",
+								"text": "°C"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "humidityPct",
+							"dataSource": "This.humidityPct",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_humidityPct_humidityPct",
+								"text": "RH %"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "co2ppm",
+							"dataSource": "This.co2ppm",
+							"width": 70,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_co2ppm_co2ppm",
+								"text": "CO₂ ppm"
+							},
+							"textAlign": "right"
+						}
+					]
+				},
+				"lbTimeline": {
+					"type": "listbox",
+					"left": 224,
+					"top": 132,
+					"width": 820,
+					"height": 596,
+					"listboxType": "collection",
+					"dataSource": "Form.rowsTimeline",
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"showHeaders": true,
+					"headerHeight": "24px",
+					"columns": [
+						{
+							"name": "batchCode",
+							"dataSource": "This.batchCode",
+							"width": 120,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_batchCode_batchCode",
+								"text": "Batch"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "crop",
+							"dataSource": "This.crop",
+							"width": 180,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_crop_crop",
+								"text": "Crop"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "room",
+							"dataSource": "This.room",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_room_room",
+								"text": "Room"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "sownOn",
+							"dataSource": "This.sownOn",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_sownOn_sownOn",
+								"text": "Sown"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "state",
+							"dataSource": "This.state",
+							"width": 120,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_state_state",
+								"text": "State"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "stage1",
+							"dataSource": "This.stage1",
+							"width": 42,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_stage1_stage1",
+								"text": "sown"
+							},
+							"textAlign": "center"
+						},
+						{
+							"name": "stage2",
+							"dataSource": "This.stage2",
+							"width": 42,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_stage2_stage2",
+								"text": "germ."
+							},
+							"textAlign": "center"
+						},
+						{
+							"name": "stage3",
+							"dataSource": "This.stage3",
+							"width": 42,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_stage3_stage3",
+								"text": "grow."
+							},
+							"textAlign": "center"
+						},
+						{
+							"name": "stage4",
+							"dataSource": "This.stage4",
+							"width": 42,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_stage4_stage4",
+								"text": "harv."
+							},
+							"textAlign": "center"
+						},
+						{
+							"name": "stage5",
+							"dataSource": "This.stage5",
+							"width": 42,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_stage5_stage5",
+								"text": "closed"
+							},
+							"textAlign": "center"
+						}
+					]
+				},
+				"lbLedger": {
+					"type": "listbox",
+					"left": 224,
+					"top": 132,
+					"width": 820,
+					"height": 596,
+					"listboxType": "collection",
+					"dataSource": "Form.rowsLedger",
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"showHeaders": true,
+					"headerHeight": "24px",
+					"columns": [
+						{
+							"name": "lotCode",
+							"dataSource": "This.lotCode",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_lotCode_lotCode",
+								"text": "Lot"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "batchCode",
+							"dataSource": "This.batchCode",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_batchCode_batchCode",
+								"text": "Batch"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "crop",
+							"dataSource": "This.crop",
+							"width": 150,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_crop_crop",
+								"text": "Crop"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "harvestedOn",
+							"dataSource": "This.harvestedOn",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_harvestedOn_harvestedOn",
+								"text": "Harvested"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "gradeA",
+							"dataSource": "This.gradeA",
+							"width": 70,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_gradeA_gradeA",
+								"text": "Grade A"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "gradeB",
+							"dataSource": "This.gradeB",
+							"width": 70,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_gradeB_gradeB",
+								"text": "Grade B"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "reject",
+							"dataSource": "This.reject",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_reject_reject",
+								"text": "Reject"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "allocated",
+							"dataSource": "This.allocated",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_allocated_allocated",
+								"text": "Allocated"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "remaining",
+							"dataSource": "This.remaining",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_remaining_remaining",
+								"text": "Remaining"
+							},
+							"textAlign": "right"
+						}
+					]
+				},
+				"lbAllocations": {
+					"type": "listbox",
+					"left": 224,
+					"top": 132,
+					"width": 820,
+					"height": 596,
+					"listboxType": "collection",
+					"dataSource": "Form.rowsAllocations",
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"showHeaders": true,
+					"headerHeight": "24px",
+					"columns": [
+						{
+							"name": "allocatedOn",
+							"dataSource": "This.allocatedOn",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_allocatedOn_allocatedOn",
+								"text": "Date"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "lotCode",
+							"dataSource": "This.lotCode",
+							"width": 120,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_lotCode_lotCode",
+								"text": "Lot"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "customer",
+							"dataSource": "This.customer",
+							"width": 300,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_customer_customer",
+								"text": "Customer"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "grams",
+							"dataSource": "This.grams",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_grams_grams",
+								"text": "Grams"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "source",
+							"dataSource": "This.source",
+							"width": 180,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_source_source",
+								"text": "Source"
+							},
+							"textAlign": "left"
+						}
+					]
+				},
+				"lbNutrients": {
+					"type": "listbox",
+					"left": 224,
+					"top": 132,
+					"width": 820,
+					"height": 280,
+					"listboxType": "collection",
+					"dataSource": "Form.rowsNutrients",
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"showHeaders": true,
+					"headerHeight": "24px",
+					"columns": [
+						{
+							"name": "itemCode",
+							"dataSource": "This.itemCode",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_itemCode_itemCode",
+								"text": "Item"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "itemName",
+							"dataSource": "This.itemName",
+							"width": 300,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_itemName_itemName",
+								"text": "Name"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "stockQty",
+							"dataSource": "This.stockQty",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_stockQty_stockQty",
+								"text": "Stock"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "unit",
+							"dataSource": "This.unit",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_unit_unit",
+								"text": "Unit"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "reorderLevel",
+							"dataSource": "This.reorderLevel",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_reorderLevel_reorderLevel",
+								"text": "Reorder at"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "status",
+							"dataSource": "This.status",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_status_status",
+								"text": "Status"
+							},
+							"textAlign": "left"
+						}
+					]
+				},
+				"lbChecks": {
+					"type": "listbox",
+					"left": 224,
+					"top": 440,
+					"width": 820,
+					"height": 288,
+					"listboxType": "collection",
+					"dataSource": "Form.rowsChecks",
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"showHeaders": true,
+					"headerHeight": "24px",
+					"columns": [
+						{
+							"name": "checkedOn",
+							"dataSource": "This.checkedOn",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_checkedOn_checkedOn",
+								"text": "Date"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "batchCode",
+							"dataSource": "This.batchCode",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_batchCode_batchCode",
+								"text": "Batch"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "checkType",
+							"dataSource": "This.checkType",
+							"width": 170,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_checkType_checkType",
+								"text": "Check"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "measured",
+							"dataSource": "This.measured",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_measured_measured",
+								"text": "Measured"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "range",
+							"dataSource": "This.range",
+							"width": 150,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_range_range",
+								"text": "Range"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "result",
+							"dataSource": "This.result",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_result_result",
+								"text": "Result"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "inspector",
+							"dataSource": "This.inspector",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_inspector_inspector",
+								"text": "Inspector"
+							},
+							"textAlign": "left"
+						}
+					]
+				},
+				"lbSubs": {
+					"type": "listbox",
+					"left": 224,
+					"top": 132,
+					"width": 820,
+					"height": 596,
+					"listboxType": "collection",
+					"dataSource": "Form.rowsSubs",
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"showHeaders": true,
+					"headerHeight": "24px",
+					"columns": [
+						{
+							"name": "subCode",
+							"dataSource": "This.subCode",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_subCode_subCode",
+								"text": "Code"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "customer",
+							"dataSource": "This.customer",
+							"width": 240,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_customer_customer",
+								"text": "Customer"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "crop",
+							"dataSource": "This.crop",
+							"width": 180,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_crop_crop",
+								"text": "Crop"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "weeklyGrams",
+							"dataSource": "This.weeklyGrams",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_weeklyGrams_weeklyGrams",
+								"text": "Weekly g"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "status",
+							"dataSource": "This.status",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_status_status",
+								"text": "Status"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "bookedGrams",
+							"dataSource": "This.bookedGrams",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_bookedGrams_bookedGrams",
+								"text": "Booked g"
+							},
+							"textAlign": "right"
+						}
+					]
+				},
+				"lbForecast": {
+					"type": "listbox",
+					"left": 224,
+					"top": 470,
+					"width": 820,
+					"height": 258,
+					"listboxType": "collection",
+					"dataSource": "Form.rowsForecast",
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"showHeaders": true,
+					"headerHeight": "24px",
+					"columns": [
+						{
+							"name": "batchCode",
+							"dataSource": "This.batchCode",
+							"width": 120,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_batchCode_batchCode",
+								"text": "Batch"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "variety",
+							"dataSource": "This.variety",
+							"width": 180,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_variety_variety",
+								"text": "Crop"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "room",
+							"dataSource": "This.room",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_room_room",
+								"text": "Room"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "state",
+							"dataSource": "This.state",
+							"width": 120,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_state_state",
+								"text": "State"
+							},
+							"textAlign": "left"
+						},
+						{
+							"name": "trays",
+							"dataSource": "This.trays",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_trays_trays",
+								"text": "Trays"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "expectedHarvest",
+							"dataSource": "This.expectedHarvest",
+							"width": 130,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_expectedHarvest_expectedHarvest",
+								"text": "Expected harvest"
+							},
+							"textAlign": "center"
+						},
+						{
+							"name": "expectedGrams",
+							"dataSource": "This.expectedGrams",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_expectedGrams_expectedGrams",
+								"text": "Expected g"
+							},
+							"textAlign": "right"
+						}
+					]
+				},
+				"bar1": {
+					"type": "rectangle",
+					"left": 232,
+					"top": 420,
+					"width": 84,
+					"height": 0,
+					"fill": "#2E5E4E",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 3
+				},
+				"val1": {
+					"type": "input",
+					"dataSource": "Form.val1",
+					"dataSourceTypeHint": "text",
+					"left": 228,
+					"top": 140,
+					"width": 92,
+					"height": 18,
+					"fontSize": 11,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"wk1": {
+					"type": "input",
+					"dataSource": "Form.wk1",
+					"dataSourceTypeHint": "text",
+					"left": 226,
+					"top": 424,
+					"width": 96,
+					"height": 16,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"bar2": {
+					"type": "rectangle",
+					"left": 334,
+					"top": 420,
+					"width": 84,
+					"height": 0,
+					"fill": "#2E5E4E",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 3
+				},
+				"val2": {
+					"type": "input",
+					"dataSource": "Form.val2",
+					"dataSourceTypeHint": "text",
+					"left": 330,
+					"top": 140,
+					"width": 92,
+					"height": 18,
+					"fontSize": 11,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"wk2": {
+					"type": "input",
+					"dataSource": "Form.wk2",
+					"dataSourceTypeHint": "text",
+					"left": 328,
+					"top": 424,
+					"width": 96,
+					"height": 16,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"bar3": {
+					"type": "rectangle",
+					"left": 436,
+					"top": 420,
+					"width": 84,
+					"height": 0,
+					"fill": "#2E5E4E",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 3
+				},
+				"val3": {
+					"type": "input",
+					"dataSource": "Form.val3",
+					"dataSourceTypeHint": "text",
+					"left": 432,
+					"top": 140,
+					"width": 92,
+					"height": 18,
+					"fontSize": 11,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"wk3": {
+					"type": "input",
+					"dataSource": "Form.wk3",
+					"dataSourceTypeHint": "text",
+					"left": 430,
+					"top": 424,
+					"width": 96,
+					"height": 16,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"bar4": {
+					"type": "rectangle",
+					"left": 538,
+					"top": 420,
+					"width": 84,
+					"height": 0,
+					"fill": "#2E5E4E",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 3
+				},
+				"val4": {
+					"type": "input",
+					"dataSource": "Form.val4",
+					"dataSourceTypeHint": "text",
+					"left": 534,
+					"top": 140,
+					"width": 92,
+					"height": 18,
+					"fontSize": 11,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"wk4": {
+					"type": "input",
+					"dataSource": "Form.wk4",
+					"dataSourceTypeHint": "text",
+					"left": 532,
+					"top": 424,
+					"width": 96,
+					"height": 16,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"bar5": {
+					"type": "rectangle",
+					"left": 640,
+					"top": 420,
+					"width": 84,
+					"height": 0,
+					"fill": "#2E5E4E",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 3
+				},
+				"val5": {
+					"type": "input",
+					"dataSource": "Form.val5",
+					"dataSourceTypeHint": "text",
+					"left": 636,
+					"top": 140,
+					"width": 92,
+					"height": 18,
+					"fontSize": 11,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"wk5": {
+					"type": "input",
+					"dataSource": "Form.wk5",
+					"dataSourceTypeHint": "text",
+					"left": 634,
+					"top": 424,
+					"width": 96,
+					"height": 16,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"bar6": {
+					"type": "rectangle",
+					"left": 742,
+					"top": 420,
+					"width": 84,
+					"height": 0,
+					"fill": "#2E5E4E",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 3
+				},
+				"val6": {
+					"type": "input",
+					"dataSource": "Form.val6",
+					"dataSourceTypeHint": "text",
+					"left": 738,
+					"top": 140,
+					"width": 92,
+					"height": 18,
+					"fontSize": 11,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"wk6": {
+					"type": "input",
+					"dataSource": "Form.wk6",
+					"dataSourceTypeHint": "text",
+					"left": 736,
+					"top": 424,
+					"width": 96,
+					"height": 16,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"bar7": {
+					"type": "rectangle",
+					"left": 844,
+					"top": 420,
+					"width": 84,
+					"height": 0,
+					"fill": "#2E5E4E",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 3
+				},
+				"val7": {
+					"type": "input",
+					"dataSource": "Form.val7",
+					"dataSourceTypeHint": "text",
+					"left": 840,
+					"top": 140,
+					"width": 92,
+					"height": 18,
+					"fontSize": 11,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"wk7": {
+					"type": "input",
+					"dataSource": "Form.wk7",
+					"dataSourceTypeHint": "text",
+					"left": 838,
+					"top": 424,
+					"width": 96,
+					"height": 16,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"bar8": {
+					"type": "rectangle",
+					"left": 946,
+					"top": 420,
+					"width": 84,
+					"height": 0,
+					"fill": "#2E5E4E",
+					"stroke": "transparent",
+					"strokeWidth": 1,
+					"borderRadius": 3
+				},
+				"val8": {
+					"type": "input",
+					"dataSource": "Form.val8",
+					"dataSourceTypeHint": "text",
+					"left": 942,
+					"top": 140,
+					"width": 92,
+					"height": 18,
+					"fontSize": 11,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"wk8": {
+					"type": "input",
+					"dataSource": "Form.wk8",
+					"dataSourceTypeHint": "text",
+					"left": 940,
+					"top": 424,
+					"width": 96,
+					"height": 16,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#10231C",
+					"fill": "transparent",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"rChartNote": {
+					"type": "text",
+					"text": "Expected grams per harvest week (sown date + cycle, trays × yield)",
+					"left": 232,
+					"top": 124,
+					"width": 820,
+					"height": 14,
+					"fontSize": 10,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#5B7A6A",
+					"textAlign": "left"
+				}
+			}
+		}
+	]
+}

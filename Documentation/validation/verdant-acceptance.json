@@ -282,7 +282,7 @@
 			"temperatureC": 12.7,
 			"humidityPct": 71,
 			"observedAt": "2026-12-26T12:30",
-			"retrievedAt": "2026-12-26 21:40:31"
+			"retrievedAt": "2026-12-26 21:43:21"
 		},
 		"taxon": {
 			"success": true,
@@ -292,7 +292,7 @@
 			"usageKey": 7403263,
 			"canonicalName": "Lactuca sativa",
 			"confidence": 99,
-			"retrievedAt": "2026-12-26 21:40:31"
+			"retrievedAt": "2026-12-26 21:43:22"
 		}
 	}
 }

@@ -1,0 +1,86 @@
+{
+	"passed": 16,
+	"total": 16,
+	"checks": [
+		{
+			"label": "rooms view lists every growing room",
+			"passed": true,
+			"detail": "rows=3"
+		},
+		{
+			"label": "rooms view shows capacity and trays in use",
+			"passed": true,
+			"detail": "first=VR-01"
+		},
+		{
+			"label": "timeline has one row per batch",
+			"passed": true,
+			"detail": "rows=4"
+		},
+		{
+			"label": "timeline marks harvesting batch: reached to stage 4, not closed",
+			"passed": true,
+			"detail": "harvesting"
+		},
+		{
+			"label": "forecast batches are the open batches",
+			"passed": true,
+			"detail": "open=3"
+		},
+		{
+			"label": "forecast weeks add up to the batch totals",
+			"passed": true,
+			"detail": "total=10880"
+		},
+		{
+			"label": "forecast fits the eight bar rectangles",
+			"passed": true,
+			"detail": "weeks=3"
+		},
+		{
+			"label": "ledger has one row per harvest lot",
+			"passed": true,
+			"detail": "rows=3"
+		},
+		{
+			"label": "ledger remaining equals grade A + B minus allocations",
+			"passed": true,
+			"detail": "remaining=1700"
+		},
+		{
+			"label": "allocations view lists every allocation",
+			"passed": true,
+			"detail": "rows=4"
+		},
+		{
+			"label": "allocation from a subscription shows its code",
+			"passed": true,
+			"detail": "sub rows=1"
+		},
+		{
+			"label": "inputs view lists every nutrient item",
+			"passed": true,
+			"detail": "rows=2"
+		},
+		{
+			"label": "quality view lists every quality check",
+			"passed": true,
+			"detail": "rows=5"
+		},
+		{
+			"label": "quality view shows PASS or FAIL",
+			"passed": true,
+			"detail": "rows=5"
+		},
+		{
+			"label": "subscriptions view lists every subscription",
+			"passed": true,
+			"detail": "rows=3"
+		},
+		{
+			"label": "subscription bookings match the allocations that reference it",
+			"passed": true,
+			"detail": "booked=400"
+		}
+	]
+}
