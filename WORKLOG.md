@@ -52,3 +52,18 @@ What was added:
 
 - Start: 2026-12-26 12:25:28 UTC (environment clock, read by the coordinating session before dispatching the work).
 - Tokens: no measurement available in this environment.
+
+### Round 3 time log (UTC clock readings)
+
+| Time (UTC) | Checkpoint |
+|---|---|
+| 12:25:28 | Round start (given by the coordinating session) |
+| 12:41:25 | Plan recorded; views data layer and forms started |
+| 12:57:31 | Headless views test 16/16; GUI capture run finished (first full pass) |
+| 12:58:48 | Site and README commit (ba17724) |
+| 12:58:56 | Round end (environment clock at the final log change) |
+
+Commits this round: f752013 (operations views), f71b83f (captures and validation record), ba17724 (site and README), and this log commit.
+
+Tokens: no measurement available in this environment.
+
