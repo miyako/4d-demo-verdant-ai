@@ -9,7 +9,7 @@ Assignment spec: [INSTRUCTIONS.md](INSTRUCTIONS.md). Work log: [WORKLOG.md](WORK
 | Area | Status |
 |---|---|
 | 4D project compiles (whole project, tool4d 21.3 LTS) | Verified |
-| Domain model, catalog (7 tables, 6 relations) | Implemented |
+| Domain model, catalog (13 tables, 11 relations) | Implemented |
 | Batch lifecycle with audit trail and idempotent repeat | Implemented, acceptance-tested |
 | Harvest recording, lot codes, allocation with over-allocation guard | Implemented, acceptance-tested |
 | Forecast (expected harvest week and grams) | Implemented, reconciled in tests |
@@ -17,9 +17,14 @@ Assignment spec: [INSTRUCTIONS.md](INSTRUCTIONS.md). Work log: [WORKLOG.md](WORK
 | External APIs: Open-Meteo and GBIF via 4D HTTP client | Implemented; live responses received in the test run |
 | Dashboard form (native, list box + detail + actions) | Schema-valid, compiled; **not driven in a running window** |
 | Persistence across restart (second process, same data file) | Verified (5/5) |
-| PDF documents and print | **Not implemented** |
-| Themes, light/dark, saved preferences, saved searches | **Not implemented** |
-| Hero transitions, guided tutorial | **Not implemented** |
+| Certificate PDF and production report PDF | Implemented natively in 4D (minimal PDF writer, no plugin); checked for existence, size and structure. Print-engine output (`PRINT FORM`) not used |
+| Themes and light/dark appearance applied to the dashboard; preferences persisted in the data file | Implemented; colours applied by OBJECT SET RGB COLORS, not visually checked |
+| Saved searches and batch filter (state and text) | Implemented, acceptance-tested |
+| Nutrient inventory with stock-decrement on use | Implemented, acceptance-tested |
+| Quality-control checks (pass/fail per batch, feeds certificate) | Implemented, acceptance-tested |
+| Subscriptions with weekly booking against harvest | Implemented, acceptance-tested |
+| Guided tutorial (six steps, shown once) | Implemented as a form; not driven in a window |
+| Hero transitions | **Not implemented** |
 | Astro featured site | Built locally and on GitHub Pages; hero checked in browser; artwork is hand-drawn SVG |
 | AI-generated imagery via OpenRouter | **Not done** (see below) |
 
@@ -48,6 +53,12 @@ site/                    Astro featured site (static)
 | EnvReadings | roomID, measuredOn, tempC, humidityPct, co2ppm, source | room readings |
 | Harvests | batchID, harvestedOn, gradeAG, gradeBG, rejectG, lotCode (unique) | → allocations |
 | Allocations | harvestID, customer, grams, allocatedOn | customer allocation of a lot |
+| NutrientItems | itemCode (unique), unit, stockQty, reorderLevel | → NutrientUses |
+| NutrientUses | batchID, nutrientID, qty, usedOn | stock decremented in the same transaction |
+| QualityChecks | batchID, checkType, measured, minValue, maxValue, result | pass/fail per batch |
+| Subscriptions | subCode (unique), customer, varietyID, weeklyGrams, status | → allocations (subscriptionID) |
+| AppPreferences | theme, appearance, defaultRegion, tutorialDone | one record, persisted in the data file |
+| SavedSearches | searchName (unique), stateFilter, textFilter | named batch-list filters |
 
 Derived values are not stored: the forecast and the lot balance are calculated from records. The lot balance is grade A + grade B minus allocations.
 
@@ -57,6 +68,9 @@ Derived values are not stored: the forecast and the lot balance are calculated f
 - **Harvest**: only for a batch in `harvesting`; weights must be non-negative and total more than zero; the lot code is `VH-<year>-<id>`.
 - **Allocation**: the balance is re-checked inside the transaction. Allocating more than the remaining grams is rejected and saves nothing.
 - **Batch creation**: unique code, known variety and room, trays within the room's capacity.
+- **Nutrients**: use decrements stock and writes the use in one transaction; over-use and use on a closed batch are refused with no change.
+- **Quality**: a check passes when the measured value is inside its inclusive range; a batch with any failed check is FAIL.
+- **Subscriptions**: each active subscription books its weekly grams once per harvest of its variety; a booking that exceeds the lot balance is refused and the other bookings continue.
 - Transactions use the legacy `START / VALIDATE / CANCEL TRANSACTION` commands, which work with ORDA on 4D 21.3.
 
 Concurrency: the application is single-user per data file. No optimistic locking is implemented; with two clients, the balance check runs inside a transaction, but conflict detection beyond that is not implemented.
@@ -122,19 +136,18 @@ To enable it: set `OPENROUTER_API_KEY` in the environment, make the MCP entry re
 | Measure | Value | Basis |
 |---|---|---|
 | Session start | 2026-12-26 10:38:03 UTC | environment clock |
-| Session end | 2026-12-26 10:49:13 UTC | environment clock at last check |
-| Total duration | 11 min 10 s (wall clock, includes waiting for tool runs) | end − start |
-| Tokens spent | about 220,000 (estimate) | difference in the session's remaining-budget counter (15,000,000 at start, about 14.78 million at wrap-up); not a billed count, and the session's own model usage may differ |
+| Session end | 2026-12-26 11:27:54 UTC | environment clock at last check |
+| Total duration | 49 min 51 s (wall clock, from the first session turn to the last documentation change) | end − start |
+| Tokens spent | Not reliably measured | The session's remaining-budget counter (15,000,000 at start) is not a usable delta: it rose between later turns. Not a billed count |
 
 The per-step log is in [WORKLOG.md](WORKLOG.md).
 
 ## Limitations and deferred work
 
-- No PDF generation or printing. The certificate is plain text.
-- No themes, light/dark appearance, preferences, saved searches or search history.
-- No guided in-app tutorial and no Hero transitions.
-- The dashboard has no full search or analytics; it shows open batches, the forecast total and actions.
-- Nutrient inventory, quality-control records and subscriptions are not modelled yet.
-- No GUI test; no screenshots from a running 4D window.
+- PDFs use a small built-in writer with Helvetica text only: no images, no tables with rules, no headers and footers beyond the text itself.
+- Themes change the dashboard's main colours only; the listbox and form chrome keep their native styling. No search history.
+- No Hero transitions.
+- The dashboard has filtering on the batch list only; no analytics views.
+- No GUI test: tool4d runs methods but cannot drive a window, so the dashboard and tutorial forms were not interacted with. No screenshots from a running 4D window.
 - Compiled standalone application not produced.
 - Concurrency: single-user per data file, beyond the transaction-level balance check.

@@ -14,6 +14,18 @@ Only the timestamps and counter readings below were observed. Other times are no
 
 Work in order: 4D catalog and project; domain classes; Dashboard form and object methods; compile gate; acceptance and reopen tests; Astro site; validation record; this log.
 
+## Second round (cross-session request)
+
+Last observed clock reading in this round: 11:27:54 UTC, when the records, PDF, theme, filter, tutorial and acceptance 54/54 and reopen 10/10 were complete. Commits: f3eba6d, e1fe22a.
+
+What was added:
+
+- Native PDF writer (`VerdantPDF`, 4D code only) and two documents (`VerdantReports`): traceability certificate and production report.
+- Records: nutrients, quality checks, subscriptions, preferences, saved searches (catalog now 13 tables).
+- Dashboard: theme and light/dark cycling, batch-list filter, saved searches, PDF buttons, tutorial form.
+- Acceptance checks added for each. Reopen check extended.
+- Not done: GUI interaction with the dashboard or tutorial (tool4d runs methods only); PDF images and tables; print-engine output.
+
 ## Defects found and fixed
 
 - `VerdantForecast`: an object literal used `;` separators and an undefined `Week number` command. Replaced with commas and a Monday-of-week bucket.
@@ -24,3 +36,6 @@ Work in order: 4D catalog and project; domain classes; Dashboard form and object
 - Dates printed as `2026-10-15T00:00:00` because `ISO date` includes a time. Replaced with `VD_IsoDate`.
 - Timestamps printed as `2026-12-26T00:00:00 19:43:44`. Replaced with `VD_Timestamp`.
 - Dashboard form: `multiline` was `true`; the 4D schema requires `"yes"`.
+- Second round: `VD_Test` declared `$basil` with an initialiser before the seed ran, so it was Null and one check passed for the wrong reason. Fixed by assigning after the seed.
+- Second round: PDF page references were written as `0 0 R` for one page case; fixed by computing references into local variables.
+- Second round: hex colour conversion used `Num("0x..")`, which returned a wrong value; replaced with a manual hex parser.
