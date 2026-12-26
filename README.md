@@ -20,7 +20,7 @@ Assignment spec: [INSTRUCTIONS.md](INSTRUCTIONS.md). Work log: [WORKLOG.md](WORK
 | PDF documents and print | **Not implemented** |
 | Themes, light/dark, saved preferences, saved searches | **Not implemented** |
 | Hero transitions, guided tutorial | **Not implemented** |
-| Astro featured site | Builds; hero checked in browser; artwork is hand-drawn SVG |
+| Astro featured site | Built locally and on GitHub Pages; hero checked in browser; artwork is hand-drawn SVG |
 | AI-generated imagery via OpenRouter | **Not done** (see below) |
 
 ## Repository layout
@@ -34,7 +34,7 @@ Project/                 4D project (Verdant.4DProject, catalog, classes, method
   Sources/DatabaseMethods/        onStartup (seeds once, opens dashboard)
 Documentation/           validation record and evidence from test runs
 site/                    Astro featured site (static)
-.github/workflows/       GitHub Pages workflow (prepared; not pushed)
+.github/workflows/       GitHub Pages workflow (deployed)
 ```
 
 ## Data model
@@ -101,7 +101,7 @@ npm run build      # static output in site/dist
 npm run preview    # local preview
 ```
 
-Deployment is prepared in `.github/workflows/pages.yml`. It runs on push to `main` and sets the base path to `/4d-demo-verdant-ai/`. Nothing has been pushed, and Pages has not been enabled.
+The site is deployed by `.github/workflows/pages.yml` on push to `main`, with the base path `/4d-demo-verdant-ai/`. GitHub Pages uses the workflow build type. Live site: https://miyako.github.io/4d-demo-verdant-ai/
 
 ## Figures and assets
 

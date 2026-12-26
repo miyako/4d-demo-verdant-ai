@@ -18,4 +18,4 @@ Environment: macOS, tool4d from 4D 21.3 LTS (build 100719), project compatibilit
 - The dashboard form was not opened in a running window. Its schema is valid and its methods compile, but no GUI interaction test was run.
 - No compiled standalone application was built or launched.
 - Certificate PDF and report PDF were not implemented.
-- The GitHub Pages workflow has not run; nothing has been pushed.
+- GitHub Pages: deployed by the workflow on push to `main`; the live URL returned HTTP 200 with the site content. The first run failed because `site/src/data` was git-ignored; fixed in a later commit.
