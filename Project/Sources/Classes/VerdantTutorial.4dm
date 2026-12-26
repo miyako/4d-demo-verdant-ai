@@ -10,3 +10,16 @@ Function steps() : Collection
 	$steps.push({title: "5 · Certificates and reports"; body: "Certificate PDF writes the traceability certificate of the selected batch's latest lot. Production PDF writes the report across batches, lots, forecast, quality, stock and subscriptions. Both are generated from saved records."})
 	$steps.push({title: "6 · Appearance and preferences"; body: "Theme cycles through the named themes in light and dark. The choice is saved in the data file and used next time. External weather is advisory only; core operations never depend on it."})
 	return $steps
+
+// Moves the tutorial position by $delta, stopping at the first and last step.
+// Returns the new index.
+Function move($index : Integer; $delta : Integer; $count : Integer) : Integer
+	var $next : Integer:=$index+$delta
+	If ($next<0)
+		$next:=0
+	End if
+	If ($next>($count-1))
+		$next:=$count-1
+	End if
+	return $next
+

@@ -1,6 +1,3 @@
-// Stores the current filter as a named saved search.
+// Dashboard wrapper: stores the current filter as a saved search.
 #DECLARE()
-
-var $name : Text:="Search "+String(ds.SavedSearches.all().length+1)
-var $result : Object:=cs.VerdantSavedSearch.new().save($name; Form.stateFilter; Form.textFilter)
-Form.detailText:=$result.message
+cs.VerdantDashboard.new().saveSearch(Form)

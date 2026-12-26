@@ -1,0 +1,121 @@
+{
+	"passed": 23,
+	"total": 23,
+	"checks": [
+		{
+			"label": "refresh loads open batches",
+			"passed": true,
+			"detail": "rows=3"
+		},
+		{
+			"label": "refresh writes a status line",
+			"passed": true,
+			"detail": "3 open  ·  3 shown  ·  10,880 g expected  ·  3 lots"
+		},
+		{
+			"label": "state filter shows only harvesting batches",
+			"passed": true,
+			"detail": "shown=2 expected=2"
+		},
+		{
+			"label": "text filter finds the basil batch",
+			"passed": true,
+			"detail": "shown=1"
+		},
+		{
+			"label": "save search stores the current filter",
+			"passed": true,
+			"detail": "Saved search Search 2 stored."
+		},
+		{
+			"label": "next saved search applies its stored filter",
+			"passed": true,
+			"detail": "stateFilter=harvesting"
+		},
+		{
+			"label": "theme control changes the saved theme or appearance",
+			"passed": true,
+			"detail": "Orchard/dark -> Night Greenhouse/dark"
+		},
+		{
+			"label": "applied colours follow the saved theme tokens",
+			"passed": true,
+			"detail": "paper=792340"
+		},
+		{
+			"label": "five further theme steps return to the same combination",
+			"passed": true,
+			"detail": "Night Greenhouse/dark"
+		},
+		{
+			"label": "advance without a selected batch is refused",
+			"passed": true,
+			"detail": "Select a batch first."
+		},
+		{
+			"label": "harvest without a selected batch is refused",
+			"passed": true,
+			"detail": "Select a batch first."
+		},
+		{
+			"label": "certificate without a selected batch is refused",
+			"passed": true,
+			"detail": "Select a batch first."
+		},
+		{
+			"label": "test batch is created for the dashboard actions",
+			"passed": true,
+			"detail": "Batch VB-DASH-211256 created."
+		},
+		{
+			"label": "advance moves the selected batch to germinating",
+			"passed": true,
+			"detail": "Batch VB-DASH-211256 is now germinating."
+		},
+		{
+			"label": "harvest is refused before the batch is harvesting",
+			"passed": true,
+			"detail": "Harvests can only be recorded while the batch is harvesting (currently germinating)."
+		},
+		{
+			"label": "harvest on a harvesting batch records a lot",
+			"passed": true,
+			"detail": "Recorded lot VH-2026-0004."
+		},
+		{
+			"label": "certificate shows the latest lot of the batch",
+			"passed": true,
+			"detail": "518"
+		},
+		{
+			"label": "certificate PDF action writes a PDF file",
+			"passed": true,
+			"detail": "PDF written: /PACKAGE/output/certificate-VH-2026-0004.pdf  (1 page(s), 2132 bytes)"
+		},
+		{
+			"label": "production report PDF action writes a PDF file",
+			"passed": true,
+			"detail": "PDF written: /PACKAGE/output/production-report.pdf  (1 page(s), 3034 bytes)"
+		},
+		{
+			"label": "weather control returns current conditions (network)",
+			"passed": true,
+			"detail": "Open-Meteo  ·  Hackney Wick (outdoor reference)\nObserved  2026-12-26T12:15 UTC\nTemperature  12.6 °C\nHumidity  71 %\nRetrieved  2026-12-26 21:24:50"
+		},
+		{
+			"label": "tutorial Back stops at step 1",
+			"passed": true,
+			"detail": "index=0"
+		},
+		{
+			"label": "tutorial Next stops at step 6",
+			"passed": true,
+			"detail": "index=5"
+		},
+		{
+			"label": "tutorial Next moves one step",
+			"passed": true,
+			"detail": "index=3"
+		}
+	]
+}

@@ -150,6 +150,23 @@ To enable it: set `OPENROUTER_API_KEY` in the environment, make the MCP entry re
 
 The per-step log is in [WORKLOG.md](WORKLOG.md).
 
+
+## Gaps against INSTRUCTIONS.md and BRIEF.md
+
+Done in the project: a 13-table model with relations; ORDA-based services with transactions for batches, harvests, allocations, nutrients, quality checks and subscriptions; two forms (dashboard and tutorial); the Open-Meteo and GBIF clients; two text-based PDF documents from a custom writer; preferences and themes stored in the data file; saved searches; automated acceptance, reopen and dashboard-control tests.
+
+Still missing:
+- Native 4D print output. Not achieved: the print path could not be confirmed (see VALIDATION.md).
+- Screens for nutrients, quality checks, subscriptions, harvests and allocations. These records exist and are tested through their services, but no window shows them.
+- BRIEF showcase views: a growing-room visualisation, a crop lifecycle timeline, a harvest-forecast chart and a production ledger view. The dashboard shows a list and a detail text only.
+- Analytics, drill-down from aggregates to records, global search and export of selected results.
+- Document numbering, issue versioning and reprint of historical snapshots.
+- A user guide and architecture document beyond this README and the work log.
+- A reproducible guided scenario inside the tutorial; it describes steps but does not drive the data.
+- Preferences other than theme and appearance (default landing page, density, accent colour) are stored but not applied.
+- Hero transitions (optional in INSTRUCTIONS.md) are not used.
+- Multi-user concurrency control beyond transaction-level checks.
+
 ## Limitations and deferred work
 
 - PDFs use a small built-in writer with Helvetica text only: no images, no tables with rules, no headers and footers beyond the text itself.

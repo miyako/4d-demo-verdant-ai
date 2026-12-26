@@ -279,10 +279,10 @@
 			"source": "Open-Meteo",
 			"url": "https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current=temperature_2m,relative_humidity_2m&timezone=UTC",
 			"message": "",
-			"temperatureC": 12.5,
-			"humidityPct": 74,
-			"observedAt": "2026-12-26T11:15",
-			"retrievedAt": "2026-12-26 20:27:29"
+			"temperatureC": 12.6,
+			"humidityPct": 72,
+			"observedAt": "2026-12-26T12:15",
+			"retrievedAt": "2026-12-26 21:24:44"
 		},
 		"taxon": {
 			"success": true,
@@ -292,7 +292,7 @@
 			"usageKey": 7403263,
 			"canonicalName": "Lactuca sativa",
 			"confidence": 99,
-			"retrievedAt": "2026-12-26 20:27:30"
+			"retrievedAt": "2026-12-26 21:24:45"
 		}
 	}
 }
