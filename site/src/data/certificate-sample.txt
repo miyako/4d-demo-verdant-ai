@@ -1,0 +1,22 @@
+VERDANT — TRACEABILITY CERTIFICATE
+Lot VH-2026-0003
+
+Batch        VB-2610-02
+Crop         Thai basil (Ocimum basilicum)
+Room         VR-02 · Canopy Bay · Hackney Wick
+Trays        24
+Sown         2026-10-15
+Harvested    2026-12-26
+
+Grade A      1,000 g
+Grade B      500 g
+Rejected     50 g
+
+LIFECYCLE
+  2026-12-26 19:46:25  sown → germinating
+  2026-12-26 19:46:25  germinating → growing
+  2026-12-26 19:46:25  growing → harvesting
+
+ALLOCATIONS
+  Northline Subscription  1,500 g
+  Remaining unallocated  0 g
